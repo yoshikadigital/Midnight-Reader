@@ -150,12 +150,12 @@ export const NonFictionDetailModal: React.FC<NonFictionDetailModalProps> = ({ bo
   return (
     <div
       id="modal-non-fiction-detail-overlay"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-xs overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black/85 backdrop-blur-xs overflow-y-auto"
       onClick={onClose}
     >
       <div
         id="modal-non-fiction-detail-container"
-        className="bg-[#fcfaf2] border-2 border-black max-w-4xl w-full p-6 sm:p-8 shadow-[10px_10px_0px_0px_rgba(0,0,0,1)] relative my-6 max-h-[92vh] overflow-y-auto"
+        className="bg-[#fcfaf2] border-2 border-black max-w-4xl w-full p-4 sm:p-8 shadow-[10px_10px_0px_0px_rgba(0,0,0,1)] relative my-2 sm:my-6 max-h-[92dvh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Control Bar */}
@@ -352,7 +352,7 @@ export const NonFictionDetailModal: React.FC<NonFictionDetailModalProps> = ({ bo
                   Field Benchmark
                 </span>
               </div>
-              <div className="grid grid-cols-4 gap-2 text-center font-sans">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center font-sans">
                 <div className="py-1 px-1.5 bg-white border border-black/40">
                   <span className="block text-[8px] uppercase font-bold text-gray-500">Pacing</span>
                   <span className="text-xs font-mono font-bold text-black">{liveBook.mindsetRatings?.readability || 5}/5</span>

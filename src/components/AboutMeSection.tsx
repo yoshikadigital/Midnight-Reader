@@ -20,7 +20,7 @@ export const AboutMeSection: React.FC = () => {
   const photo = aboutConfig.curatorPhoto || "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&w=600&q=80";
 
   return (
-    <section className="w-full max-w-5xl mx-auto px-4 py-8">
+    <section className="w-full max-w-5xl mx-auto px-3 sm:px-4 py-6 sm:py-8">
       {/* Section Header */}
       <div className="border-b-2 border-black pb-4 mb-8">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-1">
@@ -53,12 +53,12 @@ export const AboutMeSection: React.FC = () => {
       </div>
 
       {/* Main Container */}
-      <div className="border-2 border-black p-6 sm:p-10 bg-white shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+      <div className="border-2 border-black p-4 sm:p-10 bg-white shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
         
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start mb-10 pb-8 border-b border-black">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-start mb-8 sm:mb-10 pb-6 sm:pb-8 border-b border-black">
           {/* Left: Vintage Student Desk Photo Mockup */}
           <div className="md:col-span-4 flex flex-col items-center">
-            <div className="p-3 bg-[#f5f2ed] border-2 border-black rotate-[-1.5deg] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mb-3 text-center group relative">
+            <div className="p-3 bg-[#f5f2ed] border-2 border-black rotate-0 sm:rotate-[-1.5deg] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mb-3 text-center group relative">
               <div className="relative overflow-hidden">
                 <img
                   src={photo}
@@ -163,7 +163,7 @@ export const AboutMeSection: React.FC = () => {
         </div>
 
         {/* Student Desk Marginalia */}
-        <div className="p-5 bg-[#fffef7] border border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] rotate-[0.5deg]">
+        <div className="p-4 sm:p-5 bg-[#fffef7] border border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] rotate-0 sm:rotate-[0.5deg]">
           <span className="font-sans text-[10px] text-[#8b0000] uppercase tracking-widest font-bold block mb-1">
             FINAL NOTE TO VISITORS:
           </span>

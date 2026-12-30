@@ -71,32 +71,32 @@ export const ClassifiedInformationSection: React.FC<ClassifiedInformationSection
   return (
     <section id="section-classified" className="my-10">
       {/* Step Header Badge */}
-      <div className="flex items-center gap-2 mb-3">
-        <span className="bg-[#8b0000] text-white font-sans text-xs font-bold uppercase px-3 py-1 tracking-wider shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+      <div className="flex flex-wrap items-center gap-2 mb-3">
+        <span className="bg-[#8b0000] text-white font-sans text-[11px] sm:text-xs font-bold uppercase px-2.5 sm:px-3 py-1 tracking-wider shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
           STEP 4 OF 4 • RESTRICTED ARCHIVE
         </span>
-        <span className="font-mono text-xs uppercase font-bold text-[#8b0000] tracking-widest">
+        <span className="font-mono text-[10px] sm:text-xs uppercase font-bold text-[#8b0000] tracking-wider sm:tracking-widest">
           // LEVEL-5 CLEARANCE REQUIRED
         </span>
       </div>
 
       {!isUnlocked ? (
         /* LOCKED / CLASSIFIED FILE VAULT */
-        <div className="bg-[#1a1a1a] text-[#f5f2ed] border-4 border-black p-6 sm:p-10 shadow-[8px_8px_0px_0px_rgba(139,0,0,1)] relative overflow-hidden">
+        <div className="bg-[#1a1a1a] text-[#f5f2ed] border-4 border-black p-4 sm:p-10 shadow-[8px_8px_0px_0px_rgba(139,0,0,1)] relative overflow-hidden">
           
           {/* Subtle background caution stripes & stamp watermark */}
-          <div className="absolute -right-8 -bottom-8 opacity-10 pointer-events-none select-none font-sans font-black text-8xl uppercase tracking-tighter text-white rotate-[-15deg]">
+          <div className="absolute -right-6 -bottom-4 sm:-right-8 sm:-bottom-8 opacity-10 pointer-events-none select-none font-sans font-black text-5xl sm:text-8xl uppercase tracking-tighter text-white rotate-[-15deg]">
             CLASSIFIED
           </div>
 
           <div className="relative z-10 max-w-2xl mx-auto text-center space-y-5">
             {/* Classified Stamp */}
-            <div className="inline-flex items-center gap-2 border-2 border-[#8b0000] bg-[#8b0000]/20 px-4 py-1 text-[#ff8080] font-mono text-xs uppercase tracking-widest font-bold rotate-[-1deg]">
-              <FileLock2 size={15} />
+            <div className="inline-flex items-center gap-2 border-2 border-[#8b0000] bg-[#8b0000]/20 px-3 sm:px-4 py-1 text-[#ff8080] font-mono text-[10px] sm:text-xs uppercase tracking-wider sm:tracking-widest font-bold rotate-0 sm:rotate-[-1deg]">
+              <FileLock2 size={15} className="shrink-0" />
               <span>CLASSIFIED INFORMATION • EYES ONLY</span>
             </div>
 
-            <h3 className="font-serif text-3xl sm:text-4xl font-extrabold uppercase tracking-tight text-white">
+            <h3 className="font-serif text-2xl sm:text-4xl font-extrabold uppercase tracking-tight text-white">
               WHAT ACTUALLY HAPPENED
             </h3>
 
@@ -120,9 +120,9 @@ export const ClassifiedInformationSection: React.FC<ClassifiedInformationSection
                 type="button"
                 onClick={handleAccessClassified}
                 disabled={isTransitioning}
-                className="inline-flex items-center gap-3 bg-[#8b0000] hover:bg-white hover:text-black text-white px-8 py-4 text-sm font-sans font-black uppercase tracking-widest transition-all shadow-[4px_4px_0px_0px_rgba(255,255,255,0.9)] hover:shadow-none active:translate-y-1 disabled:opacity-50"
+                className="w-full sm:w-auto justify-center inline-flex items-center gap-2.5 sm:gap-3 bg-[#8b0000] hover:bg-white hover:text-black text-white px-5 sm:px-8 py-3.5 sm:py-4 text-xs sm:text-sm font-sans font-black uppercase tracking-wider sm:tracking-widest transition-all shadow-[4px_4px_0px_0px_rgba(255,255,255,0.9)] hover:shadow-none active:translate-y-1 disabled:opacity-50"
               >
-                <Lock size={16} />
+                <Lock size={16} className="shrink-0" />
                 <span>{isTransitioning ? 'VERIFYING SECURITY CLEARANCE...' : 'ACCESS CLASSIFIED FILE'}</span>
               </button>
             </div>
@@ -134,10 +134,10 @@ export const ClassifiedInformationSection: React.FC<ClassifiedInformationSection
         </div>
       ) : (
         /* UNLOCKED / CLASSIFIED FILE DOSSIER */
-        <div className="bg-[#fffef7] border-4 border-black p-6 sm:p-10 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] space-y-8 animate-in fade-in zoom-in-95 duration-300">
+        <div className="bg-[#fffef7] border-4 border-black p-4 sm:p-10 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] space-y-6 sm:space-y-8 animate-in fade-in zoom-in-95 duration-300">
           
           {/* Transition / Dramatic Security Header */}
-          <div className="bg-black text-white p-5 border-2 border-black space-y-3 relative overflow-hidden">
+          <div className="bg-black text-white p-4 sm:p-5 border-2 border-black space-y-3 relative overflow-hidden">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/20 pb-3">
               <div className="flex items-center gap-2">
                 <div className="w-3 h-3 rounded-full bg-[#22c55e] animate-pulse" />
@@ -184,7 +184,7 @@ export const ClassifiedInformationSection: React.FC<ClassifiedInformationSection
               </h4>
             </div>
 
-            <div className="bg-[#f5f2ed] border-2 border-black p-5 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
+            <div className="bg-[#f5f2ed] border-2 border-black p-4 sm:p-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
               <p className="font-serif text-base sm:text-lg text-[#1a1a1a] leading-relaxed">
                 {review.whatActuallyHappened}
               </p>
@@ -232,8 +232,8 @@ export const ClassifiedInformationSection: React.FC<ClassifiedInformationSection
           </div>
 
           {/* 4. SUSPECT COMPARISON & DETECTIVE SCORECARD */}
-          <div className="border-4 border-black p-6 bg-[#fcfaf7] space-y-4">
-            <div className="flex items-center justify-between border-b-2 border-black pb-3">
+          <div className="border-4 border-black p-4 sm:p-6 bg-[#fcfaf7] space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-black pb-3">
               <div>
                 <span className="font-sans text-xs uppercase font-bold text-[#8b0000] tracking-widest block">
                   INVESTIGATOR VERDICT SCORECARD
@@ -354,14 +354,14 @@ export const ClassifiedInformationSection: React.FC<ClassifiedInformationSection
               Finished reviewing the resolution? You can re-lock the classified section to keep the mystery hidden for future visits, or reset your case accusation to re-investigate the case from scratch.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
               <button
                 type="button"
                 onClick={() => handleResealDossier(false)}
                 disabled={isResealing}
-                className="inline-flex items-center gap-2 bg-[#8b0000] hover:bg-white hover:text-black text-white px-4 py-2.5 text-xs font-sans font-bold uppercase tracking-wider transition-all border border-white/40 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none active:translate-y-0.5"
+                className="w-full sm:w-auto justify-center inline-flex items-center gap-2 bg-[#8b0000] hover:bg-white hover:text-black text-white px-4 py-2.5 text-xs font-sans font-bold uppercase tracking-wider transition-all border border-white/40 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none active:translate-y-0.5"
               >
-                <Lock size={14} />
+                <Lock size={14} className="shrink-0" />
                 <span>{isResealing ? 'RE-LOCKING ARCHIVE...' : 'RE-SEAL DOSSIER (HIDE SPOILERS)'}</span>
               </button>
 
@@ -369,9 +369,9 @@ export const ClassifiedInformationSection: React.FC<ClassifiedInformationSection
                 type="button"
                 onClick={() => handleResealDossier(true)}
                 disabled={isResealing}
-                className="inline-flex items-center gap-2 bg-transparent hover:bg-white hover:text-black text-white px-4 py-2.5 text-xs font-sans font-bold uppercase tracking-wider transition-all border border-white/40 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none active:translate-y-0.5"
+                className="w-full sm:w-auto justify-center inline-flex items-center gap-2 bg-transparent hover:bg-white hover:text-black text-white px-4 py-2.5 text-xs font-sans font-bold uppercase tracking-wider transition-all border border-white/40 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none active:translate-y-0.5"
               >
-                <RotateCcw size={14} />
+                <RotateCcw size={14} className="shrink-0" />
                 <span>RESTART CASE (RESET ACCUSATION & HIDE)</span>
               </button>
             </div>

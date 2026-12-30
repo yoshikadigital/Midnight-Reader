@@ -35,12 +35,12 @@ export const EditHeroModal: React.FC = () => {
   return (
     <div 
       id="modal-edit-hero-overlay"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-xs overflow-y-auto animate-in fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black/75 backdrop-blur-xs overflow-y-auto animate-in fade-in"
       onClick={() => setIsEditHeroModalOpen(false)}
     >
       <div 
         id="modal-edit-hero-container"
-        className="bg-[#fcfaf2] border-2 border-black max-w-3xl w-full p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] relative my-8"
+        className="bg-[#fcfaf2] border-2 border-black max-w-3xl w-full max-h-[92dvh] overflow-y-auto p-4 sm:p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] relative my-2 sm:my-8"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

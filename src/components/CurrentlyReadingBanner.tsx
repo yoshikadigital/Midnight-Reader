@@ -54,10 +54,10 @@ export const CurrentlyReadingBanner: React.FC = () => {
   };
 
   return (
-    <section className="w-full max-w-6xl mx-auto px-4 py-4 space-y-6">
+    <section className="w-full max-w-6xl mx-auto px-3 sm:px-4 py-3 sm:py-4 space-y-5 sm:space-y-6">
       
       {/* 1. Primary Reading Banner */}
-      <div className="bg-[#e8e2d8] border-2 border-black p-5 sm:p-6 relative rounded-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+      <div className="bg-[#e8e2d8] border-2 border-black p-4 sm:p-6 relative rounded-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
         {/* Top Header & Stamp */}
         <div className="flex flex-wrap items-center justify-between border-b border-black border-opacity-20 pb-3 mb-5 gap-2">
           <div className="flex items-center gap-2">
@@ -122,7 +122,7 @@ export const CurrentlyReadingBanner: React.FC = () => {
             {/* Book Cover Photo */}
             <div className="md:col-span-3 flex flex-col items-center justify-center">
               <div className="relative group">
-                <div className="w-32 sm:w-36 h-48 bg-[#ffffff] border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden relative rotate-[-1deg]">
+                <div className="w-32 sm:w-36 h-48 bg-[#ffffff] border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden relative rotate-0 sm:rotate-[-1deg]">
                   <BookCoverImage
                     src={currentlyReading.coverImage}
                     title={currentlyReading.title}
@@ -165,7 +165,7 @@ export const CurrentlyReadingBanner: React.FC = () => {
             {/* Book Info & Editorial Progress Bar */}
             <div className="md:col-span-9 space-y-4">
               <div>
-                <div className="flex items-center gap-2 text-[11px] font-sans font-bold text-[#8b0000] uppercase tracking-wider mb-1">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-sans font-bold text-[#8b0000] uppercase tracking-wider mb-1">
                   <span>{(currentlyReading.genre || 'Thriller').toUpperCase()}</span>
                   {currentlyReading.startDate && (
                     <>
@@ -231,7 +231,7 @@ export const CurrentlyReadingBanner: React.FC = () => {
 
       {/* 2. Dedicated Non-Thriller & Literature Reading Section */}
       {hasNonThriller && (
-        <div className="bg-[#fcfaf2] border-2 border-black p-5 sm:p-6 relative rounded-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+        <div className="bg-[#fcfaf2] border-2 border-black p-4 sm:p-6 relative rounded-none shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
           {/* Header */}
           <div className="flex flex-wrap items-center justify-between border-b border-black pb-3 mb-5 gap-2">
             <div className="flex items-center gap-2">
@@ -246,7 +246,7 @@ export const CurrentlyReadingBanner: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="font-mono text-[10px] uppercase font-bold border border-black bg-white px-2 py-0.5">
                 OFF-DUTY DISPATCH
               </span>
@@ -291,7 +291,7 @@ export const CurrentlyReadingBanner: React.FC = () => {
             {/* Non-Thriller Cover */}
             <div className="md:col-span-3 flex flex-col items-center justify-center">
               <div className="relative group">
-                <div className="w-32 sm:w-36 h-48 bg-white border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden relative rotate-[1deg]">
+                <div className="w-32 sm:w-36 h-48 bg-white border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden relative rotate-0 sm:rotate-[1deg]">
                   <BookCoverImage
                     src={currentlyReading.nonThrillerCoverImage || 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=600&auto=format&fit=crop&q=80'}
                     title={currentlyReading.nonThrillerTitle || 'Non-Thriller Book'}
@@ -334,7 +334,7 @@ export const CurrentlyReadingBanner: React.FC = () => {
             {/* Non-Thriller Details & Personal Reflections */}
             <div className="md:col-span-9 space-y-4">
               <div>
-                <div className="flex items-center gap-2 text-[11px] font-sans font-bold text-gray-700 uppercase tracking-wider mb-1">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-sans font-bold text-gray-700 uppercase tracking-wider mb-1">
                   <span className="bg-[#8b0000] text-white px-1.5 py-0.5 text-[10px]">
                     {currentlyReading.nonThrillerGenre || 'LITERATURE'}
                   </span>
@@ -448,11 +448,11 @@ export const CurrentlyReadingBanner: React.FC = () => {
                     </div>
 
                     <div className="space-y-1 overflow-hidden flex-1">
-                      <div className="flex items-center gap-1.5 text-[10px] font-sans font-bold text-[#8b0000] uppercase">
+                      <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[10px] font-sans font-bold text-[#8b0000] uppercase">
                         <span>{b.genre || 'BOOK'}</span>
                         {b.startDate && <span>• {b.startDate}</span>}
                       </div>
-                      <h4 className="font-serif font-black text-lg text-black uppercase leading-tight truncate">
+                      <h4 className="font-serif font-black text-base sm:text-lg text-black uppercase leading-tight line-clamp-2 sm:truncate">
                         {b.title}
                       </h4>
                       <p className="font-serif italic text-xs text-[#4a4a4a]">

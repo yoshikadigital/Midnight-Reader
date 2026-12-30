@@ -6,7 +6,7 @@ export const ReadingStatsSection: React.FC = () => {
   const { stats, setIsStatsEditorOpen, isAdminUnlocked } = useJournal();
 
   return (
-    <section className="w-full max-w-6xl mx-auto px-4 py-8">
+    <section className="w-full max-w-6xl mx-auto px-3 sm:px-4 py-6 sm:py-8">
       {/* Section Header */}
       <div className="border-b-2 border-black pb-4 mb-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -75,7 +75,7 @@ export const ReadingStatsSection: React.FC = () => {
           <span className="font-sans text-[11px] font-bold uppercase tracking-wider text-[#737373] block mb-1">
             CORRECT GUESSES
           </span>
-          <div className="font-serif text-4xl sm:text-5xl font-black text-[#1a1a1a] flex items-baseline gap-2">
+          <div className="font-serif text-4xl sm:text-5xl font-black text-[#1a1a1a] flex flex-wrap items-baseline gap-2">
             <span>{stats.correctGuesses}</span>
             <span className="text-sm font-sans font-bold text-[#8b0000]">({Math.round((stats.correctGuesses / (stats.suspectsAccused || 1)) * 100)}% accuracy)</span>
           </div>

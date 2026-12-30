@@ -32,6 +32,7 @@ import { CompleteAndArchiveModal } from './components/modals/CompleteAndArchiveM
 import { AdminAuthModal } from './components/modals/AdminAuthModal';
 import { GitHubAuthModal } from './components/modals/GitHubAuthModal';
 import { Footer } from './components/Footer';
+import { MobileBottomNav } from './components/MobileBottomNav';
 
 const MainContent: React.FC = () => {
   const { selectedReview, activeView } = useJournal();
@@ -119,7 +120,7 @@ function AppContent() {
   }, [setIsAdminModalOpen]);
 
   return (
-    <div className="min-h-screen flex flex-col justify-between selection:bg-[#8b1e1e] selection:text-white">
+    <div className="min-h-screen flex flex-col justify-between pb-16 md:pb-0 selection:bg-[#8b1e1e] selection:text-white">
       <div>
         <Masthead />
         <main className="w-full">
@@ -158,6 +159,7 @@ function AppContent() {
       )}
 
       <Footer />
+      <MobileBottomNav />
     </div>
   );
 }

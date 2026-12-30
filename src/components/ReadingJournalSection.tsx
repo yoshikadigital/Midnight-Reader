@@ -620,7 +620,7 @@ export const ReadingJournalSection: React.FC = () => {
               return (
                 <div
                   key={`thriller-${review.id}`}
-                  className="bg-[#f5f2ed] p-5 sm:p-6 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5 transition-all border-2 border-black relative flex flex-col justify-between group shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
+                  className="bg-[#f5f2ed] p-4 sm:p-6 hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5 transition-all border-2 border-black relative flex flex-col justify-between group shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
                 >
                   <div>
                     <div className="flex items-center justify-between border-b border-black pb-2 mb-3">
@@ -833,15 +833,15 @@ export const ReadingJournalSection: React.FC = () => {
               return (
                 <article
                   key={`thriller-feed-${review.id}`}
-                  className="bg-white border-2 border-black p-6 sm:p-8 rounded-none transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] group"
+                  className="bg-white border-2 border-black p-4 sm:p-8 rounded-none transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] group"
                 >
                   {/* Article Top Tag */}
-                  <div className="flex flex-wrap items-center justify-between border-b border-black border-opacity-20 pb-3 mb-5 gap-2">
-                    <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center justify-between border-b border-black border-opacity-20 pb-3 mb-4 sm:mb-5 gap-2">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                       <span className="bg-[#8b0000] text-white text-[10px] font-mono font-bold px-1.5 py-0.5 uppercase">
                         CRIMINAL CASE #{review.caseNumber}
                       </span>
-                      <span className="text-black opacity-30">•</span>
+                      <span className="text-black opacity-30 hidden sm:inline">•</span>
                       <span className="font-sans text-xs text-[#8b0000] font-bold uppercase">
                         {review.genre}
                       </span>
@@ -875,7 +875,7 @@ export const ReadingJournalSection: React.FC = () => {
                     
                     {/* Left Column: Book Photo & Star ratings */}
                     <div className="md:col-span-3 flex flex-col items-center md:items-start">
-                      <div className="relative p-1 bg-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] rotate-[-1deg] group-hover:rotate-0 transition-transform">
+                      <div className="relative p-1 bg-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] rotate-0 sm:rotate-[-1deg] group-hover:rotate-0 transition-transform">
                         <BookCoverImage
                           src={review.coverImage}
                           title={review.title}
@@ -972,7 +972,7 @@ export const ReadingJournalSection: React.FC = () => {
                             setSelectedReview(review);
                             window.scrollTo({ top: 0, behavior: 'smooth' });
                           }}
-                          className="inline-flex items-center gap-1.5 bg-black hover:bg-[#8b0000] text-white px-4 py-2 text-xs font-sans uppercase tracking-wider font-bold transition-colors shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none cursor-pointer"
+                          className="w-full sm:w-auto justify-center inline-flex items-center gap-1.5 bg-black hover:bg-[#8b0000] text-white px-3.5 sm:px-4 py-2.5 sm:py-2 text-[11px] sm:text-xs font-sans uppercase tracking-wider font-bold transition-colors shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none cursor-pointer"
                         >
                           <span>OPEN CASE FILE & SUSPECT BOARD</span>
                           <span>→</span>
@@ -990,15 +990,15 @@ export const ReadingJournalSection: React.FC = () => {
               return (
                 <article
                   key={`nf-feed-${book.id}`}
-                  className="bg-[#fdfbf7] border-2 border-black p-6 sm:p-8 rounded-none transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] group"
+                  className="bg-[#fdfbf7] border-2 border-black p-4 sm:p-8 rounded-none transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] group"
                 >
                   {/* Article Top Tag */}
-                  <div className="flex flex-wrap items-center justify-between border-b border-black border-opacity-20 pb-3 mb-5 gap-2">
-                    <div className="flex items-center gap-3">
+                  <div className="flex flex-wrap items-center justify-between border-b border-black border-opacity-20 pb-3 mb-4 sm:mb-5 gap-2">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                       <span className="bg-[#1a1a1a] text-white text-[10px] font-mono font-bold px-1.5 py-0.5 uppercase tracking-wider">
                         RESEARCH LEDGER #{book.catalogNumber}
                       </span>
-                      <span className="text-black opacity-30">•</span>
+                      <span className="text-black opacity-30 hidden sm:inline">•</span>
                       <span className="font-sans text-xs text-[#8b0000] font-bold uppercase">
                         {book.genre}
                       </span>
@@ -1035,7 +1035,7 @@ export const ReadingJournalSection: React.FC = () => {
                     
                     {/* Left Column: Book Photo & Ratings */}
                     <div className="md:col-span-3 flex flex-col items-center md:items-start">
-                      <div className="relative p-1 bg-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] rotate-[-1deg] group-hover:rotate-0 transition-transform group/cover">
+                      <div className="relative p-1 bg-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] rotate-0 sm:rotate-[-1deg] group-hover:rotate-0 transition-transform group/cover">
                         <BookCoverImage
                           src={book.coverImage || book.coverUrl}
                           title={book.title}
@@ -1146,7 +1146,7 @@ export const ReadingJournalSection: React.FC = () => {
 
                         <button
                           onClick={() => setActiveDetailNonFiction(book)}
-                          className="inline-flex items-center gap-1.5 bg-[#8b0000] hover:bg-black text-white px-4 py-2 text-xs font-sans uppercase tracking-wider font-bold transition-colors shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none cursor-pointer"
+                          className="w-full sm:w-auto justify-center inline-flex items-center gap-1.5 bg-[#8b0000] hover:bg-black text-white px-3.5 sm:px-4 py-2.5 sm:py-2 text-[11px] sm:text-xs font-sans uppercase tracking-wider font-bold transition-colors shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none cursor-pointer"
                         >
                           <span>INSPECT RESEARCH NOTES & ANALYSIS</span>
                           <span>→</span>

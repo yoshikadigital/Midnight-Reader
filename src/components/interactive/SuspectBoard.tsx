@@ -55,7 +55,7 @@ export const SuspectBoard: React.FC<SuspectBoardProps> = ({ review }) => {
   }
 
   return (
-    <div id="section-suspects" className="my-8 bg-[#f5f2ed] border-2 border-black p-5 sm:p-8 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+    <div id="section-suspects" className="my-6 sm:my-8 bg-[#f5f2ed] border-2 border-black p-4 sm:p-8 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
       {/* Top Header */}
       <div className="flex flex-wrap items-center justify-between border-b-2 border-black pb-3 mb-6 gap-2">
         <div>
@@ -174,7 +174,7 @@ export const SuspectBoard: React.FC<SuspectBoardProps> = ({ review }) => {
 
       {/* Selected Suspect Detailed Dossier */}
       {activeSuspect && (
-        <div className="bg-white p-5 sm:p-6 border-2 border-black mb-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
+        <div className="bg-white p-4 sm:p-6 border-2 border-black mb-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
           <div className="flex flex-wrap items-center justify-between border-b border-black pb-2 mb-4 gap-2">
             <div>
               <span className="font-sans text-xs text-[#8b0000] uppercase font-bold tracking-wider">
@@ -237,18 +237,18 @@ export const SuspectBoard: React.FC<SuspectBoardProps> = ({ review }) => {
       )}
 
       {/* Lock In Accusation Callout */}
-      <div className="bg-[#e8e2d8] p-5 sm:p-6 border-2 border-black">
+      <div className="bg-[#e8e2d8] p-4 sm:p-6 border-2 border-black">
         <h4 className="font-sans text-xs font-bold uppercase tracking-wider text-[#1a1a1a] mb-2 flex items-center gap-1.5">
           <UserCheck size={14} className="text-[#8b0000]" />
           <span>YOUR PRIMARY ACCUSATION (STEP 2 OF 4)</span>
         </h4>
 
         {!currentGuess ? (
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
             <select
               value={selectedGuessId}
               onChange={(e) => setSelectedGuessId(e.target.value)}
-              className="bg-white border-2 border-black px-3 py-2 text-xs font-sans text-[#1a1a1a] font-bold focus:outline-none flex-1 max-w-xs"
+              className="bg-white border-2 border-black px-3 py-2.5 sm:py-2 text-xs font-sans text-[#1a1a1a] font-bold focus:outline-none w-full sm:flex-1 sm:max-w-xs"
             >
               {review.suspects.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -259,7 +259,7 @@ export const SuspectBoard: React.FC<SuspectBoardProps> = ({ review }) => {
 
             <button
               onClick={handleSubmitGuess}
-              className="bg-[#8b0000] hover:bg-black text-white px-5 py-2 text-xs font-sans uppercase tracking-wider font-bold shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:shadow-none transition-colors"
+              className="w-full sm:w-auto bg-[#8b0000] hover:bg-black text-white px-5 py-2.5 sm:py-2 text-xs font-sans uppercase tracking-wider font-bold shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:shadow-none transition-colors"
             >
               LOCK IN MY SUSPECT
             </button>

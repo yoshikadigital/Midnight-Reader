@@ -319,10 +319,10 @@ export const ReaderAnalyticsDashboard: React.FC = () => {
 
       {/* Comprehensive Measurable Results Table */}
       <section className="space-y-4">
-        <div className="flex items-center justify-between border-b-2 border-black pb-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-black pb-2">
           <div className="flex items-center gap-2">
-            <Award size={18} className="text-[#8b0000]" />
-            <h2 className="font-serif text-2xl font-black uppercase text-[#1a1a1a] tracking-tight">
+            <Award size={18} className="text-[#8b0000] shrink-0" />
+            <h2 className="font-serif text-xl sm:text-2xl font-black uppercase text-[#1a1a1a] tracking-tight">
               {intelligenceStats.tableHeading || 'Forensic Verdict Breakdown By Case File'}
             </h2>
           </div>
@@ -331,8 +331,12 @@ export const ReaderAnalyticsDashboard: React.FC = () => {
           </span>
         </div>
 
+        <p className="md:hidden text-[10px] font-mono uppercase tracking-wider text-[#737373]">
+          ← Swipe table horizontally to view all columns →
+        </p>
+
         <div className="bg-white border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-x-auto">
-          <table className="w-full text-left text-xs font-sans">
+          <table className="w-full min-w-[640px] text-left text-xs font-sans">
             <thead className="bg-black text-white uppercase text-[11px] font-bold tracking-wider">
               <tr>
                 <th className="p-3">Ref #</th>
@@ -429,8 +433,8 @@ export const ReaderAnalyticsDashboard: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {allComments.slice(0, 6).map((item, i) => (
             <div key={i} className="bg-white border-2 border-black p-4 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] space-y-2">
-              <div className="flex items-center justify-between border-b border-black border-opacity-15 pb-1.5">
-                <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black border-opacity-15 pb-1.5">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="font-sans font-bold text-xs text-[#1a1a1a]">
                     {item.comment.name}
                   </span>

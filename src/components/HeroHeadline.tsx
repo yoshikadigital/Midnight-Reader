@@ -29,16 +29,16 @@ export const HeroHeadline: React.FC = () => {
   };
 
   return (
-    <section className="w-full max-w-6xl mx-auto px-4 py-6">
+    <section className="w-full max-w-6xl mx-auto px-3 sm:px-4 py-4 sm:py-6">
       {/* Front-page Editorial Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 border-b-2 border-black pb-8">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 border-b-2 border-black pb-6 sm:pb-8">
         
         {/* Left / Main Column (8 cols) */}
         <div className="lg:col-span-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-black border-opacity-20 lg:pr-8 pb-6 lg:pb-0">
           <div>
             {/* Small Archive stamp & category */}
-            <div className="flex items-center justify-between gap-3 mb-3">
-              <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 mb-3">
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3">
                 <span className="bg-black text-white text-[10px] px-2 py-0.5 uppercase tracking-widest font-sans font-bold">
                   {heroConfig.leadCategory || 'Lead Story • Case Dispatch'}
                 </span>
@@ -51,7 +51,7 @@ export const HeroHeadline: React.FC = () => {
                   id="btn-trigger-edit-hero"
                   onClick={() => setIsEditHeroModalOpen(true)}
                   title="Edit the front-page dispatch text & headline"
-                  className="flex items-center gap-1 text-[10px] uppercase font-sans font-bold text-gray-500 hover:text-black border border-dashed border-gray-400 hover:border-black px-2 py-0.5 transition-colors bg-white"
+                  className="flex items-center gap-1 text-[10px] uppercase font-sans font-bold text-gray-500 hover:text-black border border-dashed border-gray-400 hover:border-black px-2 py-1 sm:py-0.5 transition-colors bg-white"
                 >
                   <Edit3 size={11} className="text-[#8b0000]" />
                   <span>Edit Dispatch</span>
@@ -60,7 +60,7 @@ export const HeroHeadline: React.FC = () => {
             </div>
 
             {/* Large Newspaper Headline */}
-            <h2 className="text-3xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight text-[#1a1a1a] leading-tight mb-4 font-serif" style={{ letterSpacing: '-1.5px' }}>
+            <h2 className="text-[1.95rem] min-[380px]:text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight sm:tracking-[-1.5px] text-[#1a1a1a] leading-[1.08] sm:leading-tight mb-4 font-serif break-words">
               {heroConfig.headline || '“ANOTHER BOOK. ANOTHER SUSPECT.”'}
             </h2>
 
@@ -75,11 +75,11 @@ export const HeroHeadline: React.FC = () => {
           </div>
 
           {/* Action Buttons */}
-          <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-black border-opacity-20">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-4 border-t border-black border-opacity-20">
             <button
               id="btn-enter-archive"
               onClick={handleEnterArchive}
-              className="flex items-center gap-2 bg-black hover:bg-[#8b0000] text-white px-5 py-2.5 text-xs font-sans font-bold uppercase tracking-widest transition-all shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none cursor-pointer"
+              className="flex items-center justify-center sm:justify-start gap-2 bg-black hover:bg-[#8b0000] text-white px-5 py-3 sm:py-2.5 min-h-[44px] sm:min-h-0 text-xs font-sans font-bold uppercase tracking-widest transition-all shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none cursor-pointer w-full sm:w-auto"
             >
               <span>ENTER THE ARCHIVE</span>
               <span>→</span>
@@ -88,7 +88,7 @@ export const HeroHeadline: React.FC = () => {
             <button
               id="btn-open-featured"
               onClick={handleOpenFeaturedCase}
-              className="flex items-center gap-2 bg-white hover:bg-[#e8e2d8] text-black border border-black px-4 py-2.5 text-xs font-sans font-bold uppercase tracking-widest transition-all shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none cursor-pointer"
+              className="flex items-center justify-center sm:justify-start gap-2 bg-white hover:bg-[#e8e2d8] text-black border border-black px-4 py-3 sm:py-2.5 min-h-[44px] sm:min-h-0 text-xs font-sans font-bold uppercase tracking-widest transition-all shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none cursor-pointer w-full sm:w-auto"
             >
               <FolderLock size={14} className="text-[#8b0000]" />
               <span>EXAMINE CASE #{reviews[0]?.caseNumber || '014'}</span>
@@ -97,7 +97,7 @@ export const HeroHeadline: React.FC = () => {
             <button
               id="btn-goto-nonfiction"
               onClick={() => setActiveView('non-fiction')}
-              className="flex items-center gap-1.5 bg-[#f5f1e8] hover:bg-[#eae3d2] text-black border border-black px-3.5 py-2.5 text-xs font-sans font-bold uppercase tracking-wider transition-all cursor-pointer"
+              className="flex items-center justify-center sm:justify-start gap-1.5 bg-[#f5f1e8] hover:bg-[#eae3d2] text-black border border-black px-3.5 py-3 sm:py-2.5 min-h-[44px] sm:min-h-0 text-xs font-sans font-bold uppercase tracking-wider transition-all cursor-pointer w-full sm:w-auto"
             >
               <span>OFF THE RECORD & BEYOND</span>
             </button>
@@ -151,7 +151,7 @@ export const HeroHeadline: React.FC = () => {
           </div>
 
           {/* Student Margin Note */}
-          <div className="pinned-note p-4 rounded-sm rotate-1 text-[#1a1a1a] border border-black bg-[#fffef7] relative group">
+          <div className="pinned-note p-4 rounded-sm rotate-0 sm:rotate-1 text-[#1a1a1a] border border-black bg-[#fffef7] relative group">
             <span className="font-sans text-[9px] text-[#737373] uppercase tracking-widest block font-bold mb-1">
               DESK MARGINALIA:
             </span>

@@ -78,16 +78,16 @@ export const NonFictionCard: React.FC<NonFictionCardProps> = ({ book, onOpenDeta
   return (
     <article 
       id={`nf-card-${book.id}`}
-      className="bg-white border-2 border-black p-5 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_0px_rgba(139,0,0,1)] transition-all flex flex-col justify-between group"
+      className="bg-white border-2 border-black p-4 sm:p-5 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_0px_rgba(139,0,0,1)] transition-all flex flex-col justify-between group"
     >
       <div>
         {/* Top Header Stamp */}
-        <div className="flex items-center justify-between border-b border-black pb-2 mb-3">
-          <div className="flex items-center gap-2">
-            <span className="bg-black text-white px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-widest">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black pb-2 mb-3">
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 min-w-0">
+            <span className="bg-black text-white px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-widest shrink-0">
               {book.catalogNumber}
             </span>
-            <span className="text-[10px] font-sans font-bold uppercase text-[#8b0000] tracking-wider">
+            <span className="text-[10px] font-sans font-bold uppercase text-[#8b0000] tracking-wider truncate">
               {book.genre}
             </span>
           </div>
@@ -114,7 +114,7 @@ export const NonFictionCard: React.FC<NonFictionCardProps> = ({ book, onOpenDeta
         </div>
 
         {/* Content Layout: Cover + Main Meta */}
-        <div className="grid grid-cols-12 gap-4 mb-3">
+        <div className="grid grid-cols-12 gap-3 sm:gap-4 mb-3">
           {/* Cover */}
           <div className="col-span-4 sm:col-span-3">
             <div 
@@ -239,8 +239,8 @@ export const NonFictionCard: React.FC<NonFictionCardProps> = ({ book, onOpenDeta
           </div>
         </div>
 
-        {/* Reader Scores Mini Bar (More compact & refined) */}
-        <div className="grid grid-cols-4 gap-1 py-1 px-1.5 bg-[#fcfaf2] border border-black text-center font-mono text-[9px] mb-3">
+        {/* Reader Scores Mini Bar (2x2 on phones, 4-col on sm+) */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-1 py-1.5 sm:py-1 px-2 sm:px-1.5 bg-[#fcfaf2] border border-black text-center font-mono text-[9px] mb-3">
           <div>
             <span className="text-[7.5px] text-gray-500 block uppercase">Pacing</span>
             <span className="font-bold text-black">{book.mindsetRatings?.readability || 5}/5</span>
@@ -305,7 +305,7 @@ export const NonFictionCard: React.FC<NonFictionCardProps> = ({ book, onOpenDeta
       </div>
 
       {/* Footer Actions */}
-      <div className="pt-3 border-t border-black flex items-center justify-between gap-2">
+      <div className="pt-3 border-t border-black flex flex-wrap items-center justify-between gap-2">
         {isAdminUnlocked ? (
           <button
             onClick={() => setIsQuickNoteOpen(!isQuickNoteOpen)}

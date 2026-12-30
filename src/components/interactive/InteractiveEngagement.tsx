@@ -97,7 +97,7 @@ export const InteractiveEngagement: React.FC<InteractiveEngagementProps> = ({ re
   }
 
   return (
-    <div className="w-full bg-[#faf7f2] border-2 border-black p-5 sm:p-7 space-y-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] my-8">
+    <div className="w-full bg-[#faf7f2] border-2 border-black p-4 sm:p-7 space-y-5 sm:space-y-6 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] my-6 sm:my-8">
       
       {/* Header banner */}
       <div className="flex flex-wrap items-center justify-between border-b-2 border-black pb-3 gap-3">
@@ -160,7 +160,7 @@ export const InteractiveEngagement: React.FC<InteractiveEngagementProps> = ({ re
                   : 'border-black border-opacity-20 hover:border-black bg-[#faf9f5]'
               }`}
             >
-              <div className="flex items-center justify-between text-xs font-sans font-bold uppercase mb-1">
+              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-xs font-sans font-bold uppercase mb-1">
                 <span className="flex items-center gap-1.5 text-[#1a1a1a]">
                   {userVote === 'solvedBeforeTwist' && <CheckCircle2 size={12} className="text-[#8b0000]" />}
                   <span>Deduce it early (Before Chapter 30)</span>
@@ -187,7 +187,7 @@ export const InteractiveEngagement: React.FC<InteractiveEngagementProps> = ({ re
                   : 'border-black border-opacity-20 hover:border-black bg-[#faf9f5]'
               }`}
             >
-              <div className="flex items-center justify-between text-xs font-sans font-bold uppercase mb-1">
+              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-xs font-sans font-bold uppercase mb-1">
                 <span className="flex items-center gap-1.5 text-[#1a1a1a]">
                   {userVote === 'sawItComingMidway' && <CheckCircle2 size={12} className="text-[#8b0000]" />}
                   <span>Suspected correctly around the midpoint</span>
@@ -214,7 +214,7 @@ export const InteractiveEngagement: React.FC<InteractiveEngagementProps> = ({ re
                   : 'border-black border-opacity-20 hover:border-black bg-[#faf9f5]'
               }`}
             >
-              <div className="flex items-center justify-between text-xs font-sans font-bold uppercase mb-1">
+              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-xs font-sans font-bold uppercase mb-1">
                 <span className="flex items-center gap-1.5 text-[#1a1a1a]">
                   {userVote === 'fooledCompletely' && <CheckCircle2 size={12} className="text-[#8b0000]" />}
                   <span>Fell for every single red herring</span>
@@ -241,7 +241,7 @@ export const InteractiveEngagement: React.FC<InteractiveEngagementProps> = ({ re
                   : 'border-black border-opacity-20 hover:border-black bg-[#faf9f5]'
               }`}
             >
-              <div className="flex items-center justify-between text-xs font-sans font-bold uppercase mb-1">
+              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 text-xs font-sans font-bold uppercase mb-1">
                 <span className="flex items-center gap-1.5 text-[#1a1a1a]">
                   {userVote === 'jawDroppedEnding' && <CheckCircle2 size={12} className="text-[#8b0000]" />}
                   <span>Jaw on the floor at the final page</span>
@@ -266,7 +266,7 @@ export const InteractiveEngagement: React.FC<InteractiveEngagementProps> = ({ re
 
         {/* Right Column: Witness Testimonies & Comments */}
         <div className="lg:col-span-6 bg-white border border-black p-4 sm:p-5 space-y-4">
-          <div className="flex items-center justify-between border-b border-black border-opacity-20 pb-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black border-opacity-20 pb-2">
             <div className="flex items-center gap-1.5">
               <MessageSquare size={14} className="text-[#8b0000]" />
               <h5 className="font-sans text-xs font-bold uppercase tracking-wider text-[#1a1a1a]">
@@ -364,11 +364,11 @@ export const InteractiveEngagement: React.FC<InteractiveEngagementProps> = ({ re
             ) : (
               comments.map((comm) => (
                 <div key={comm.id} className="border-b border-black border-opacity-10 pb-2.5 space-y-1">
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
                     <span className="font-sans font-bold text-xs text-[#1a1a1a]">
                       {comm.name}
                     </span>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                       {comm.verdictTag && (
                         <span className="bg-[#e8e2d8] text-[#1a1a1a] text-[9px] font-sans font-bold px-1.5 py-0.5 border border-black border-opacity-30 uppercase tracking-wider">
                           {comm.verdictTag}

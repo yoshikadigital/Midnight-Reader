@@ -82,7 +82,7 @@ export const BookAlbumCard: React.FC<BookAlbumCardProps> = ({
     return (
       <article
         onClick={handleOpenAlbum}
-        className="bg-[#fffef7] border-2 border-black p-6 sm:p-8 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:shadow-[8px_8px_0px_0px_rgba(139,0,0,1)] transition-all cursor-pointer group relative"
+        className="bg-[#fffef7] border-2 border-black p-4 sm:p-8 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:shadow-[8px_8px_0px_0px_rgba(139,0,0,1)] transition-all cursor-pointer group relative"
       >
         {/* Top Stamp Bar */}
         <div className="flex flex-wrap items-center justify-between border-b-2 border-black pb-3 mb-5 gap-2">
@@ -120,11 +120,11 @@ export const BookAlbumCard: React.FC<BookAlbumCardProps> = ({
           {/* Stacked Cover Collage */}
           <div className="md:col-span-4 flex items-center justify-center py-2">
             {booksToShow.length > 0 ? (
-              <div className="flex items-end justify-center -space-x-6">
+              <div className="flex items-end justify-center -space-x-5 sm:-space-x-6">
                 {booksToShow.slice(0, 3).map((book, idx) => (
                   <div
                     key={`${book.kind}-${book.id}`}
-                    className={`w-24 h-36 bg-white border-2 border-black p-0.5 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-transform ${
+                    className={`w-20 h-28 sm:w-24 sm:h-36 bg-white border-2 border-black p-0.5 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-transform ${
                       idx === 0
                         ? '-rotate-3 z-10'
                         : idx === 1
@@ -219,7 +219,7 @@ export const BookAlbumCard: React.FC<BookAlbumCardProps> = ({
   return (
     <div
       onClick={handleOpenAlbum}
-      className="bg-[#fffef7] p-5 sm:p-6 hover:shadow-[7px_7px_0px_0px_rgba(139,0,0,1)] hover:-translate-y-0.5 transition-all border-2 border-black relative flex flex-col justify-between group shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] cursor-pointer"
+      className="bg-[#fffef7] p-4 sm:p-6 hover:shadow-[7px_7px_0px_0px_rgba(139,0,0,1)] hover:-translate-y-0.5 transition-all border-2 border-black relative flex flex-col justify-between group shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] cursor-pointer"
     >
       <div>
         {/* Top Album Stamp */}

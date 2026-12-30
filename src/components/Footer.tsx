@@ -13,8 +13,8 @@ export const Footer: React.FC = () => {
   } = useJournal();
 
   return (
-    <footer className="w-full border-t-2 border-black mt-16 bg-[#f5f2ed] pt-10 pb-12">
-      <div className="max-w-6xl mx-auto px-4">
+    <footer className="w-full border-t-2 border-black mt-10 sm:mt-16 bg-[#f5f2ed] pt-8 sm:pt-10 pb-8 sm:pb-12">
+      <div className="max-w-6xl mx-auto px-3 sm:px-4">
         
         {/* Newspaper Colophon Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-black text-xs font-sans">
@@ -37,52 +37,52 @@ export const Footer: React.FC = () => {
             <span className="font-bold text-[#1a1a1a] uppercase tracking-widest block mb-2 text-xs">
               DISPATCH DIRECTORY
             </span>
-            <div className="grid grid-cols-2 gap-2 text-[#4a4a4a] text-xs">
+            <div className="grid grid-cols-2 gap-x-2 gap-y-1 text-[#4a4a4a] text-xs">
               <button 
                 onClick={() => { setSelectedReview(null); setActiveView('journal'); }}
-                className="text-left hover:text-[#8b0000] hover:underline uppercase"
+                className="text-left py-1 sm:py-0.5 hover:text-[#8b0000] hover:underline uppercase"
               >
                 • The Archives
               </button>
               <button 
                 onClick={() => { setSelectedReview(null); setActiveView('non-fiction'); }}
-                className="text-left hover:text-[#8b0000] hover:underline uppercase"
+                className="text-left py-1 sm:py-0.5 hover:text-[#8b0000] hover:underline uppercase"
               >
                 • Off the Record
               </button>
               <button 
                 onClick={() => { setSelectedReview(null); setActiveView('currently-reading'); }}
-                className="text-left hover:text-[#8b0000] hover:underline uppercase"
+                className="text-left py-1 sm:py-0.5 hover:text-[#8b0000] hover:underline uppercase"
               >
                 • Current Case
               </button>
               <button 
                 onClick={() => { setSelectedReview(null); setActiveView('suspect-board'); }}
-                className="text-left hover:text-[#8b0000] hover:underline uppercase"
+                className="text-left py-1 sm:py-0.5 hover:text-[#8b0000] hover:underline uppercase"
               >
                 • Suspect Board
               </button>
               <button 
                 onClick={() => { setSelectedReview(null); setActiveView('timeline'); }}
-                className="text-left hover:text-[#8b0000] hover:underline uppercase"
+                className="text-left py-1 sm:py-0.5 hover:text-[#8b0000] hover:underline uppercase"
               >
                 • Timeline
               </button>
               <button 
                 onClick={() => { setSelectedReview(null); setActiveView('analytics'); }}
-                className="text-left hover:text-[#8b0000] hover:underline uppercase flex items-center gap-1 font-bold text-[#8b0000]"
+                className="text-left py-1 sm:py-0.5 hover:text-[#8b0000] hover:underline uppercase flex items-center gap-1 font-bold text-[#8b0000]"
               >
                 • Reader Reactions
               </button>
               <button 
                 onClick={() => { setSelectedReview(null); setActiveView('stats'); }}
-                className="text-left hover:text-[#8b0000] hover:underline uppercase"
+                className="text-left py-1 sm:py-0.5 hover:text-[#8b0000] hover:underline uppercase"
               >
                 • Stats
               </button>
               <button 
                 onClick={() => { setSelectedReview(null); setActiveView('about'); }}
-                className="text-left hover:text-[#8b0000] hover:underline uppercase"
+                className="text-left py-1 sm:py-0.5 hover:text-[#8b0000] hover:underline uppercase"
               >
                 • About
               </button>

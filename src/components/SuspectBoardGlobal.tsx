@@ -13,7 +13,7 @@ export const SuspectBoardGlobal: React.FC = () => {
   const currentCase = reviews.find((r) => r.id === selectedCaseId) || reviews[0];
 
   return (
-    <section className="w-full max-w-6xl mx-auto px-4 py-8">
+    <section className="w-full max-w-6xl mx-auto px-3 sm:px-4 py-6 sm:py-8">
       {/* Section Header */}
       <div className="border-b-2 border-black pb-4 mb-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -50,7 +50,7 @@ export const SuspectBoardGlobal: React.FC = () => {
             <button
               key={r.id}
               onClick={() => setSelectedCaseId(r.id)}
-              className={`text-xs font-sans uppercase px-3 py-1.5 transition-all font-bold ${
+              className={`max-w-full truncate text-xs font-sans uppercase px-3 py-2 sm:py-1.5 transition-all font-bold text-left ${
                 currentCase?.id === r.id
                   ? 'bg-black text-white shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]'
                   : 'bg-white text-black border border-black hover:bg-[#f5f2ed]'

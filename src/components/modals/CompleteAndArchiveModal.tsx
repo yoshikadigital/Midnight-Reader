@@ -90,8 +90,8 @@ export const CompleteAndArchiveModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 overflow-y-auto backdrop-blur-xs">
-      <div className="bg-[#fcfaf2] border-4 border-black w-full max-w-2xl p-6 sm:p-8 shadow-[10px_10px_0px_0px_rgba(0,0,0,1)] my-8 max-h-[90vh] overflow-y-auto">
+    <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto backdrop-blur-xs">
+      <div className="bg-[#fcfaf2] border-4 border-black w-full max-w-2xl p-4 sm:p-8 shadow-[10px_10px_0px_0px_rgba(0,0,0,1)] my-2 sm:my-8 max-h-[92dvh] overflow-y-auto">
         
         {/* Header */}
         <div className="flex items-center justify-between border-b-2 border-black pb-4 mb-5">

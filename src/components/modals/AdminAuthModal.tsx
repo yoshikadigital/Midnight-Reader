@@ -115,14 +115,14 @@ export const AdminAuthModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black bg-opacity-80 backdrop-blur-xs">
-      <div className="bg-[#f5f2ed] border-4 border-black w-full max-w-lg shadow-[10px_10px_0px_0px_rgba(0,0,0,1)] relative animate-in fade-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black bg-opacity-80 backdrop-blur-xs overflow-y-auto">
+      <div className="bg-[#f5f2ed] border-4 border-black w-full max-w-lg max-h-[92dvh] overflow-y-auto my-auto shadow-[10px_10px_0px_0px_rgba(0,0,0,1)] relative animate-in fade-in zoom-in-95 duration-200">
         
         {/* Top Header */}
-        <div className="bg-black text-white p-4 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <KeyRound size={18} className="text-[#e8e2d8]" />
-            <span className="font-sans font-bold text-xs uppercase tracking-widest text-[#e8e2d8]">
+        <div className="bg-black text-white p-3.5 sm:p-4 flex items-center justify-between gap-2 sticky top-0 z-10">
+          <div className="flex items-center gap-2 min-w-0">
+            <KeyRound size={18} className="text-[#e8e2d8] shrink-0" />
+            <span className="font-sans font-bold text-[10px] sm:text-xs uppercase tracking-wider sm:tracking-widest text-[#e8e2d8] truncate">
               RESTRICTED ARCHIVES • CHIEF INVESTIGATOR DESK
             </span>
           </div>
@@ -133,15 +133,15 @@ export const AdminAuthModal: React.FC = () => {
               setSuccessMsg('');
               setIsChangingPasscode(false);
             }}
-            className="text-white hover:text-[#8b0000] font-mono text-base font-bold"
+            className="text-white hover:text-[#8b0000] font-mono text-base font-bold shrink-0 px-1"
           >
             ✕
           </button>
         </div>
 
-        <div className="p-6 space-y-5">
+        <div className="p-4 sm:p-6 space-y-5">
           {/* Status Badge */}
-          <div className="flex items-center justify-between border-b-2 border-black pb-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-black pb-3">
             <div>
               <h3 className="font-serif text-xl font-bold uppercase text-[#1a1a1a]">
                 INVESTIGATOR MODE CLEARANCE
@@ -285,9 +285,9 @@ export const AdminAuthModal: React.FC = () => {
                 </div>
               )}
               <div className="bg-white border-2 border-black p-4 space-y-2">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2 text-xs font-sans font-bold text-[#8b0000] uppercase">
-                    <CheckCircle2 size={15} />
+                    <CheckCircle2 size={15} className="shrink-0" />
                     <span>EDITOR PRIVILEGES ACTIVE</span>
                   </div>
                   <div className="flex items-center gap-1.5 font-mono text-xs bg-[#f5f2ed] border border-black px-2 py-0.5">

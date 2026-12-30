@@ -40,8 +40,8 @@ export const QuickImageModal: React.FC<QuickImageModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-white border-4 border-black w-full max-w-2xl p-5 sm:p-7 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] my-6">
+    <div className="fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto">
+      <div className="bg-white border-4 border-black w-full max-w-2xl max-h-[92dvh] overflow-y-auto p-4 sm:p-7 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] my-2 sm:my-6">
         
         {/* Header */}
         <div className="flex items-center justify-between border-b-2 border-black pb-3 mb-4">

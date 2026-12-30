@@ -180,12 +180,12 @@ export const NonFictionSection: React.FC = () => {
   };
 
   return (
-    <section id="non-fiction-research-section" className="w-full max-w-6xl mx-auto px-4 py-8">
+    <section id="non-fiction-research-section" className="w-full max-w-6xl mx-auto px-3 sm:px-4 py-6 sm:py-8">
       {/* Section Header */}
-      <div className="border-b-4 border-black pb-4 mb-8">
+      <div className="border-b-4 border-black pb-4 mb-6 sm:mb-8">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <div className="flex items-center gap-2 mb-1">
+            <div className="flex flex-wrap items-center gap-2 mb-1">
               <span className="bg-black text-white px-2 py-0.5 text-[10px] font-sans font-bold uppercase tracking-widest">
                 {offTheRecordConfig.badge}
               </span>
@@ -266,18 +266,18 @@ export const NonFictionSection: React.FC = () => {
       </div>
 
       {/* Interactive Controls & Filters */}
-      <div className="bg-[#fffef7] p-5 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mb-8 space-y-4">
+      <div className="bg-[#fffef7] p-4 sm:p-5 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mb-6 sm:mb-8 space-y-4">
         {/* Search & Sort Row */}
-        <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3 sm:gap-4">
           {/* Search bar */}
-          <div className="relative flex-1 min-w-[260px]">
+          <div className="relative w-full sm:flex-1 min-w-0 sm:min-w-[260px]">
             <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search by title, author, takeaway, or research concept..."
-              className="w-full bg-white border border-black pl-9 pr-4 py-2 text-xs font-sans focus:outline-none focus:ring-1 focus:ring-black"
+              placeholder="Search by title, author, takeaway, or concept..."
+              className="w-full bg-white border border-black pl-9 pr-8 py-2 text-xs font-sans focus:outline-none focus:ring-1 focus:ring-black"
             />
             {searchQuery && (
               <button

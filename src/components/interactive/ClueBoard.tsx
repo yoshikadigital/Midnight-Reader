@@ -33,7 +33,7 @@ export const ClueBoard: React.FC<ClueBoardProps> = ({ review }) => {
   }
 
   return (
-    <div id="section-evidence" className="my-8 bg-[#f5f2ed] border-2 border-black p-5 sm:p-8 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+    <div id="section-evidence" className="my-6 sm:my-8 bg-[#f5f2ed] border-2 border-black p-4 sm:p-8 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
       {/* Top Header */}
       <div className="flex flex-wrap items-center justify-between border-b-2 border-black pb-3 mb-6 gap-2">
         <div>
@@ -59,7 +59,7 @@ export const ClueBoard: React.FC<ClueBoardProps> = ({ review }) => {
       </p>
 
       {/* Interactive Clue Corkboard / Pinboard Area */}
-      <div className="relative bg-[#e8e2d8] p-6 border-2 border-black mb-6 overflow-hidden">
+      <div className="relative bg-[#e8e2d8] p-4 sm:p-6 border-2 border-black mb-6 overflow-hidden">
         {/* Subtle Decorative Grid lines */}
         <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#000000_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none" />
 
@@ -137,7 +137,7 @@ export const ClueBoard: React.FC<ClueBoardProps> = ({ review }) => {
 
       {/* Clue Detailed Examination Dossier */}
       {activeClue && (
-        <div className="bg-white p-5 sm:p-6 border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
+        <div className="bg-white p-4 sm:p-6 border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
           <div className="flex flex-wrap items-center justify-between border-b border-black pb-2 mb-3 gap-2">
             <div>
               <span className="font-sans text-xs text-[#8b0000] uppercase font-bold tracking-wider">

@@ -42,7 +42,7 @@ export const TheoryBuilder: React.FC<TheoryBuilderProps> = ({ review }) => {
   };
 
   return (
-    <div className="my-8 bg-[#f5f2ed] border-2 border-black p-5 sm:p-8 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+    <div className="my-6 sm:my-8 bg-[#f5f2ed] border-2 border-black p-4 sm:p-8 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
       {/* Top Header */}
       <div className="flex flex-wrap items-center justify-between border-b-2 border-black pb-3 mb-6 gap-2">
         <div>
@@ -63,7 +63,7 @@ export const TheoryBuilder: React.FC<TheoryBuilderProps> = ({ review }) => {
       </p>
 
       {/* Form */}
-      <form onSubmit={handleSubmit} className="space-y-4 bg-[#e8e2d8] p-5 sm:p-6 border-2 border-black mb-6 shadow-[2px_2px_0px_0px_rgba(0,0,0,0.5)]">
+      <form onSubmit={handleSubmit} className="space-y-4 bg-[#e8e2d8] p-4 sm:p-6 border-2 border-black mb-6 shadow-[2px_2px_0px_0px_rgba(0,0,0,0.5)]">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Culprit Dropdown */}
           <div>
@@ -128,7 +128,7 @@ export const TheoryBuilder: React.FC<TheoryBuilderProps> = ({ review }) => {
           <button
             type="submit"
             disabled={isSubmitting || !reason.trim()}
-            className="flex items-center gap-2 bg-black hover:bg-[#8b0000] text-white px-6 py-2.5 text-xs font-sans uppercase tracking-wider font-bold shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:shadow-none transition-all disabled:opacity-50"
+            className="w-full sm:w-auto justify-center flex items-center gap-2 bg-black hover:bg-[#8b0000] text-white px-6 py-3 sm:py-2.5 text-xs font-sans uppercase tracking-wider font-bold shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:shadow-none transition-all disabled:opacity-50"
           >
             <Send size={13} />
             <span>{isSubmitting ? 'FILING DEPOSITION...' : 'SUBMIT THEORY'}</span>
@@ -163,7 +163,7 @@ export const TheoryBuilder: React.FC<TheoryBuilderProps> = ({ review }) => {
           <div className="space-y-2.5">
             {reviewTheories.map((t, idx) => (
               <div key={idx} className="bg-white p-3 border border-black text-xs font-sans shadow-[1px_1px_0px_0px_rgba(0,0,0,0.5)]">
-                <div className="flex justify-between items-center text-[#737373] mb-1">
+                <div className="flex flex-wrap justify-between items-center gap-x-2 gap-y-0.5 text-[#737373] mb-1">
                   <span className="font-bold text-[#1a1a1a] uppercase tracking-wider">ACCUSATION: {t.suspectName}</span>
                   <span className="text-[10px]">{t.timestamp}</span>
                 </div>

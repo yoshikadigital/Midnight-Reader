@@ -103,18 +103,18 @@ export const CaseFileFullView: React.FC<CaseFileFullViewProps> = ({ review }) =>
   };
 
   return (
-    <article className="w-full max-w-5xl mx-auto px-4 py-6">
+    <article className="w-full max-w-5xl mx-auto px-3 sm:px-4 py-4 sm:py-6">
       {/* Back to archive navigation & quick action toolbar */}
-      <div className="mb-6 flex flex-wrap items-center justify-between border-b-2 border-black pb-3 gap-3">
+      <div className="mb-5 sm:mb-6 flex flex-wrap items-center justify-between border-b-2 border-black pb-3 gap-2.5 sm:gap-3">
         <button
           onClick={() => setSelectedReview(null)}
-          className="flex items-center gap-2 text-xs font-sans font-bold uppercase tracking-wider text-[#4a4a4a] hover:text-[#8b0000] transition-colors"
+          className="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-sans font-bold uppercase tracking-wider text-[#4a4a4a] hover:text-[#8b0000] transition-colors text-left"
         >
-          <ArrowLeft size={14} />
-          <span>← BACK TO CASE FILES / JOURNAL INDEX</span>
+          <ArrowLeft size={14} className="shrink-0" />
+          <span>BACK TO CASE FILES / INDEX</span>
         </button>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           {/* Direct Like button */}
           <button
             type="button"
@@ -143,7 +143,7 @@ export const CaseFileFullView: React.FC<CaseFileFullViewProps> = ({ review }) =>
       </div>
 
       {/* Main Case File Dossier Container */}
-      <div className="bg-white border-2 border-black p-6 sm:p-10 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+      <div className="bg-white border-2 border-black p-4 sm:p-10 shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
         
         {/* Header Blotter */}
         <div className="flex flex-wrap items-center justify-between border-b-2 border-black pb-4 mb-6 gap-3">
@@ -182,7 +182,7 @@ export const CaseFileFullView: React.FC<CaseFileFullViewProps> = ({ review }) =>
                 </>
               )}
             </div>
-            <h1 className="text-3xl sm:text-5xl font-black uppercase text-[#1a1a1a] tracking-tight font-serif">
+            <h1 className="text-2xl min-[380px]:text-3xl sm:text-5xl font-black uppercase text-[#1a1a1a] tracking-tight font-serif leading-tight break-words">
               {review.title}
             </h1>
             <p className="font-serif text-base sm:text-lg text-[#4a4a4a] italic mt-1">
@@ -205,7 +205,7 @@ export const CaseFileFullView: React.FC<CaseFileFullViewProps> = ({ review }) =>
             )}
           </div>
 
-          <div className="flex flex-col items-end gap-1">
+          <div className="flex flex-col items-start sm:items-end gap-1">
             <CaseStatusBadge item={review} size="lg" showProgressDetails />
             <span className="font-sans text-[11px] font-bold text-[#737373] mt-1 uppercase">
               {review.pages} PAGES INVESTIGATED
@@ -223,8 +223,8 @@ export const CaseFileFullView: React.FC<CaseFileFullViewProps> = ({ review }) =>
         )}
 
         {/* 4-STEP INVESTIGATION PROGRESS STEPPER / QUICK JUMP */}
-        <div className="mb-8 p-4 bg-[#f5f2ed] border-2 border-black">
-          <div className="flex items-center justify-between mb-2">
+        <div className="mb-8 p-3 sm:p-4 bg-[#f5f2ed] border-2 border-black">
+          <div className="flex flex-wrap items-center justify-between gap-1 mb-2">
             <span className="font-sans text-[11px] uppercase font-bold text-[#8b0000] tracking-widest">
               INVESTIGATION SEQUENCE PROTOCOL
             </span>
@@ -369,7 +369,7 @@ export const CaseFileFullView: React.FC<CaseFileFullViewProps> = ({ review }) =>
           
           {/* Left: Book Cover Photo with evidence border */}
           <div className="md:col-span-4 flex flex-col items-center">
-            <div className="relative p-2 bg-white border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] rotate-[-1deg] mb-3 group">
+            <div className="relative p-2 bg-white border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] rotate-0 sm:rotate-[-1deg] mb-3 group">
               <div className="relative overflow-hidden">
                 <BookCoverImage
                   src={review.coverImage}
@@ -674,7 +674,7 @@ export const CaseFileFullView: React.FC<CaseFileFullViewProps> = ({ review }) =>
 
             <button
               onClick={() => scrollToSection('section-classified')}
-              className="flex items-center gap-2 bg-[#8b0000] hover:bg-black text-white px-5 py-2.5 text-xs font-sans uppercase font-bold tracking-wider shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:shadow-none transition-colors"
+              className="w-full sm:w-auto justify-center flex items-center gap-2 bg-[#8b0000] hover:bg-black text-white px-5 py-2.5 text-xs font-sans uppercase font-bold tracking-wider shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:shadow-none transition-colors"
             >
               <span>Go to Step 4: Classified File</span>
               <ArrowDown size={13} />
@@ -688,13 +688,13 @@ export const CaseFileFullView: React.FC<CaseFileFullViewProps> = ({ review }) =>
         <ClassifiedInformationSection review={review} />
 
         {/* Bottom footer button */}
-        <div className="text-center pt-8 border-t border-black border-opacity-20 flex flex-wrap items-center justify-center gap-3">
+        <div className="text-center pt-8 border-t border-black border-opacity-20 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center gap-3">
           <button
             onClick={() => {
               setSelectedReview(null);
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="inline-flex items-center gap-2 bg-black hover:bg-[#8b0000] text-white px-6 py-2.5 text-xs font-sans font-bold uppercase tracking-wider transition-colors shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none"
+            className="w-full sm:w-auto justify-center inline-flex items-center gap-2 bg-black hover:bg-[#8b0000] text-white px-5 sm:px-6 py-3 sm:py-2.5 text-xs font-sans font-bold uppercase tracking-wider transition-colors shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none"
           >
             <ArrowLeft size={14} />
             <span>RETURN TO ARCHIVE MASTER LIST</span>
@@ -703,7 +703,7 @@ export const CaseFileFullView: React.FC<CaseFileFullViewProps> = ({ review }) =>
           {isAdminUnlocked && (
             <button
               onClick={() => setEditingReview(review)}
-              className="inline-flex items-center gap-2 bg-[#8b0000] hover:bg-black text-white px-6 py-2.5 text-xs font-sans font-bold uppercase tracking-wider transition-colors shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none"
+              className="w-full sm:w-auto justify-center inline-flex items-center gap-2 bg-[#8b0000] hover:bg-black text-white px-5 sm:px-6 py-3 sm:py-2.5 text-xs font-sans font-bold uppercase tracking-wider transition-colors shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none"
             >
               <Edit3 size={14} />
               <span>EDIT THIS BOOK DOSSIER</span>

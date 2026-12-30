@@ -30,7 +30,7 @@ export const ReadingTimeline: React.FC = () => {
   });
 
   return (
-    <section className="w-full max-w-6xl mx-auto px-4 py-8">
+    <section className="w-full max-w-6xl mx-auto px-3 sm:px-4 py-6 sm:py-8">
       {/* Section Header */}
       <div className="border-b-2 border-black pb-4 mb-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -62,7 +62,7 @@ export const ReadingTimeline: React.FC = () => {
             )}
 
             {/* Year Filter Buttons */}
-            <div className="flex items-center gap-1.5 font-sans text-xs font-bold">
+            <div className="flex flex-wrap items-center gap-1.5 font-sans text-xs font-bold">
               <button
                 onClick={() => setSelectedYear('ALL')}
                 className={`px-3 py-1 uppercase transition-colors ${
@@ -101,7 +101,7 @@ export const ReadingTimeline: React.FC = () => {
           <span className="text-[10px] font-sans font-bold uppercase text-[#737373] block mb-0.5 tracking-wider">
             ARCHIVE SPAN
           </span>
-          <span className="font-serif font-bold text-sm text-[#1a1a1a] block truncate">
+          <span className="font-serif font-bold text-sm text-[#1a1a1a] block break-words">
             {timelineStats.archiveSpan}
           </span>
         </div>
@@ -110,7 +110,7 @@ export const ReadingTimeline: React.FC = () => {
           <span className="text-[10px] font-sans font-bold uppercase text-[#737373] block mb-0.5 tracking-wider">
             READING PACE
           </span>
-          <span className="font-serif font-bold text-sm text-[#1a1a1a] block truncate">
+          <span className="font-serif font-bold text-sm text-[#1a1a1a] block break-words">
             {timelineStats.readingPace}
           </span>
         </div>
@@ -119,7 +119,7 @@ export const ReadingTimeline: React.FC = () => {
           <span className="text-[10px] font-sans font-bold uppercase text-[#737373] block mb-0.5 tracking-wider">
             FASTEST SOLVE
           </span>
-          <span className="font-serif font-bold text-sm text-[#8b0000] block truncate">
+          <span className="font-serif font-bold text-sm text-[#8b0000] block break-words">
             {timelineStats.fastestInvestigation}
           </span>
         </div>
@@ -128,7 +128,7 @@ export const ReadingTimeline: React.FC = () => {
           <span className="text-[10px] font-sans font-bold uppercase text-[#737373] block mb-0.5 tracking-wider">
             LONGEST DOSSIER
           </span>
-          <span className="font-serif font-bold text-sm text-[#1a1a1a] block truncate">
+          <span className="font-serif font-bold text-sm text-[#1a1a1a] block break-words">
             {timelineStats.longestCaseFile}
           </span>
         </div>
@@ -137,7 +137,7 @@ export const ReadingTimeline: React.FC = () => {
           <span className="text-[10px] font-sans font-bold uppercase text-[#737373] block mb-0.5 tracking-wider">
             {timelineStats.customTimelineStat1Label || 'COLD CASES'}
           </span>
-          <span className="font-serif font-bold text-sm text-[#1a1a1a] block truncate">
+          <span className="font-serif font-bold text-sm text-[#1a1a1a] block break-words">
             {timelineStats.customTimelineStat1Value || timelineStats.coldCasesSolved}
           </span>
         </div>
@@ -146,7 +146,7 @@ export const ReadingTimeline: React.FC = () => {
           <span className="text-[10px] font-sans font-bold uppercase text-[#8b0000] block mb-0.5 tracking-wider">
             {timelineStats.customTimelineStat2Label || 'RECORD STREAK'}
           </span>
-          <span className="font-serif font-bold text-sm text-[#8b0000] block truncate">
+          <span className="font-serif font-bold text-sm text-[#8b0000] block break-words">
             {timelineStats.customTimelineStat2Value || '74 Days'}
           </span>
         </div>
@@ -196,11 +196,11 @@ export const ReadingTimeline: React.FC = () => {
       )}
 
       {/* Timeline Layout */}
-      <div className="relative border-l-2 border-black ml-4 sm:ml-8 pl-6 sm:pl-10 space-y-10 py-4">
+      <div className="relative border-l-2 border-black ml-3 sm:ml-8 pl-5 sm:pl-10 space-y-8 sm:space-y-10 py-4">
         {filteredReviews.map((review) => (
           <div key={review.id} className="relative group">
             {/* Timeline Node Point (Vintage Wax Seal / Red Pin) */}
-            <div className="absolute -left-[31px] sm:-left-[47px] top-1.5 w-6 h-6 bg-white border-2 border-black flex items-center justify-center shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] group-hover:bg-[#8b0000] group-hover:border-[#8b0000] transition-colors">
+            <div className="absolute -left-[31px] sm:-left-[47px] top-1.5 w-5 h-5 sm:w-6 sm:h-6 bg-white border-2 border-black flex items-center justify-center shadow-[1px_1px_0px_0px_rgba(0,0,0,1)] group-hover:bg-[#8b0000] group-hover:border-[#8b0000] transition-colors">
               <div className="w-2 h-2 bg-[#8b0000] group-hover:bg-white" />
             </div>
 
@@ -210,7 +210,7 @@ export const ReadingTimeline: React.FC = () => {
                 setSelectedReview(review);
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="border-2 border-black p-5 sm:p-6 bg-white cursor-pointer transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5"
+              className="border-2 border-black p-4 sm:p-6 bg-white cursor-pointer transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5"
             >
               <div className="flex flex-wrap items-center justify-between border-b border-black pb-2 mb-3 gap-2">
                 <div className="flex items-center gap-2">
@@ -249,7 +249,7 @@ export const ReadingTimeline: React.FC = () => {
                   <p className="font-serif text-xs sm:text-sm text-[#1a1a1a] line-clamp-2 leading-relaxed">
                     {review.summary || review.reviewText.slice(0, 140) + '...'}
                   </p>
-                  <div className="pt-2 flex items-center justify-between text-xs font-sans">
+                  <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-xs font-sans">
                     <span className="text-[#8b0000] font-bold">
                       Rating: {'★'.repeat(review.rating)}{'☆'.repeat(5 - review.rating)}
                     </span>

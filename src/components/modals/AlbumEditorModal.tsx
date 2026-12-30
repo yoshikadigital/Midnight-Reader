@@ -191,11 +191,11 @@ export const AlbumEditorModal: React.FC = () => {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-2.5 sm:p-5 overflow-y-auto"
       onClick={handleClose}
     >
       <div
-        className="bg-[#fcfaf2] border-4 border-black w-full max-w-5xl max-h-[94vh] overflow-y-auto p-5 sm:p-7 shadow-[10px_10px_0px_0px_rgba(0,0,0,1)] my-4"
+        className="bg-[#fcfaf2] border-4 border-black w-full max-w-5xl max-h-[92dvh] overflow-y-auto p-4 sm:p-7 shadow-[10px_10px_0px_0px_rgba(0,0,0,1)] my-2 sm:my-4"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

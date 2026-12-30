@@ -50,12 +50,12 @@ export const OffTheRecordEditorModal: React.FC = () => {
   return (
     <div
       id="modal-edit-off-the-record-overlay"
-      className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4 overflow-y-auto backdrop-blur-xs animate-in fade-in"
+      className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto backdrop-blur-xs animate-in fade-in"
       onClick={() => setIsEditOffTheRecordModalOpen(false)}
     >
       <div
         id="modal-edit-off-the-record-container"
-        className="bg-[#fcfaf2] border-2 border-black w-full max-w-2xl p-6 sm:p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] my-8 relative"
+        className="bg-[#fcfaf2] border-2 border-black w-full max-w-2xl max-h-[92dvh] overflow-y-auto p-4 sm:p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] my-2 sm:my-8 relative"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}

@@ -288,13 +288,13 @@ export const NonFictionEditorModal: React.FC = () => {
   return (
     <div
       id="modal-non-fiction-editor-overlay"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xs overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black/80 backdrop-blur-xs overflow-y-auto"
       onClick={handleBackdropClick}
     >
       <div
         ref={containerRef}
         id="modal-non-fiction-editor-container"
-        className="bg-[#fcfaf2] border-2 border-black max-w-3xl w-full p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] relative my-8 max-h-[90vh] overflow-y-auto"
+        className="bg-[#fcfaf2] border-2 border-black max-w-3xl w-full p-4 sm:p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] relative my-2 sm:my-8 max-h-[92dvh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
