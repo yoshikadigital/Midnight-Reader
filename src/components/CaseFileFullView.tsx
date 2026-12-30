@@ -714,15 +714,17 @@ export const CaseFileFullView: React.FC<CaseFileFullViewProps> = ({ review }) =>
       </div>
 
       {/* Quick Image Replacement Modal */}
-      <QuickImageModal
-        isOpen={isQuickImageOpen}
-        onClose={() => setIsQuickImageOpen(false)}
-        targetType="review"
-        targetReview={review}
-        initialImage={review.coverImage}
-        onSaveImage={handleUpdateCover}
-        title={`Replace Cover Photo for Case #${review.caseNumber}: ${review.title}`}
-      />
+      {isAdminUnlocked && (
+        <QuickImageModal
+          isOpen={isQuickImageOpen}
+          onClose={() => setIsQuickImageOpen(false)}
+          targetType="review"
+          targetReview={review}
+          initialImage={review.coverImage}
+          onSaveImage={handleUpdateCover}
+          title={`Replace Cover Photo for Case #${review.caseNumber}: ${review.title}`}
+        />
+      )}
     </article>
   );
 };

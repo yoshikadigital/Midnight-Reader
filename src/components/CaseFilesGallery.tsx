@@ -25,6 +25,7 @@ export const CaseFilesGallery: React.FC = () => {
   const [activeReplaceReview, setActiveReplaceReview] = useState<BookReview | null>(null);
 
   const handleUpdateCardCover = (newUrl: string) => {
+    if (!isAdminUnlocked) return;
     if (activeReplaceReview) {
       updateReview(activeReplaceReview.id, { coverImage: newUrl });
     }
@@ -254,16 +255,18 @@ export const CaseFilesGallery: React.FC = () => {
               CASE FILES ARCHIVE ({reviews.length})
             </h2>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => openAlbumEditor(null)}
-              className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-sans font-bold uppercase tracking-wider bg-[#8b0000] hover:bg-black text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none transition-all cursor-pointer"
-            >
-              <Plus size={14} />
-              <span>Create Album</span>
-            </button>
-          </div>
+          {isAdminUnlocked && (
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => openAlbumEditor(null)}
+                className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-sans font-bold uppercase tracking-wider bg-[#8b0000] hover:bg-black text-white border-2 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none transition-all cursor-pointer"
+              >
+                <Plus size={14} />
+                <span>Create Album</span>
+              </button>
+            </div>
+          )}
         </div>
 
         <p className="font-serif text-base text-[#4a4a4a] italic mt-2 max-w-3xl">
@@ -285,7 +288,7 @@ export const CaseFilesGallery: React.FC = () => {
       </div>
 
       {/* Quick Image Replacement Modal for Card */}
-      {activeReplaceReview && (
+      {isAdminUnlocked && activeReplaceReview && (
         <QuickImageModal
           isOpen={Boolean(activeReplaceReview)}
           onClose={() => setActiveReplaceReview(null)}

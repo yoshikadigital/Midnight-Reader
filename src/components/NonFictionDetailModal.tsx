@@ -92,6 +92,7 @@ export const NonFictionDetailModal: React.FC<NonFictionDetailModalProps> = ({ bo
     : [];
 
   const handleUpdateCover = (newUrl: string) => {
+    if (!isAdminUnlocked) return;
     updateNonFictionBook(liveBook.id, {
       coverImage: newUrl,
       coverUrl: newUrl
@@ -99,12 +100,14 @@ export const NonFictionDetailModal: React.FC<NonFictionDetailModalProps> = ({ bo
   };
 
   const handleEdit = () => {
+    if (!isAdminUnlocked) return;
     setEditingNonFictionBook(liveBook);
     setIsNewNonFictionModalOpen(true);
     onClose();
   };
 
   const handleDelete = () => {
+    if (!isAdminUnlocked) return;
     if (window.confirm(`Are you sure you want to delete dossier [${liveBook.catalogNumber}] ${liveBook.title}?`)) {
       deleteNonFictionBook(liveBook.id);
       onClose();
@@ -113,7 +116,7 @@ export const NonFictionDetailModal: React.FC<NonFictionDetailModalProps> = ({ bo
 
   const handleAddNote = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!scratchpadInput.trim()) return;
+    if (!isAdminUnlocked || !scratchpadInput.trim()) return;
     addNonFictionScratchpadNote(liveBook.id, scratchpadInput.trim());
     setScratchpadInput('');
   };
@@ -578,38 +581,44 @@ export const NonFictionDetailModal: React.FC<NonFictionDetailModalProps> = ({ bo
             </div>
           ) : (
             <p className="text-xs font-sans text-gray-500 italic mb-3">
-              No scratchpad notes logged yet. Use the prompt below to record practical experiments, cross-book references, or reader thoughts.
+              {isAdminUnlocked
+                ? 'No scratchpad notes logged yet. Use the prompt below to record practical experiments, cross-book references, or reader thoughts.'
+                : 'No scratchpad notes logged yet.'}
             </p>
           )}
 
-          {/* New scratchpad input form */}
-          <form onSubmit={handleAddNote} className="flex gap-2">
-            <input
-              type="text"
-              value={scratchpadInput}
-              onChange={(e) => setScratchpadInput(e.target.value)}
-              placeholder="Add observation, research note or applied result..."
-              className="flex-1 bg-[#fcfaf2] border border-black p-2 text-xs font-sans focus:outline-none focus:ring-1 focus:ring-black"
-            />
-            <button
-              type="submit"
-              className="flex items-center gap-1.5 bg-black hover:bg-[#8b0000] text-white px-4 py-2 text-xs font-sans font-bold uppercase tracking-wider transition-colors cursor-pointer"
-            >
-              <Send size={13} />
-              <span>Log Note</span>
-            </button>
-          </form>
+          {/* New scratchpad input form (Admin Only) */}
+          {isAdminUnlocked && (
+            <form onSubmit={handleAddNote} className="flex gap-2">
+              <input
+                type="text"
+                value={scratchpadInput}
+                onChange={(e) => setScratchpadInput(e.target.value)}
+                placeholder="Add observation, research note or applied result..."
+                className="flex-1 bg-[#fcfaf2] border border-black p-2 text-xs font-sans focus:outline-none focus:ring-1 focus:ring-black"
+              />
+              <button
+                type="submit"
+                className="flex items-center gap-1.5 bg-black hover:bg-[#8b0000] text-white px-4 py-2 text-xs font-sans font-bold uppercase tracking-wider transition-colors cursor-pointer"
+              >
+                <Send size={13} />
+                <span>Log Note</span>
+              </button>
+            </form>
+          )}
         </div>
 
         {/* Quick Image Replacement Modal */}
-        <QuickImageModal
-          isOpen={isQuickImageOpen}
-          onClose={() => setIsQuickImageOpen(false)}
-          targetType="custom"
-          initialImage={liveBook.coverImage || liveBook.coverUrl || ''}
-          onSaveImage={handleUpdateCover}
-          title={`Replace Cover Photo for [${liveBook.catalogNumber}]: ${liveBook.title}`}
-        />
+        {isAdminUnlocked && (
+          <QuickImageModal
+            isOpen={isQuickImageOpen}
+            onClose={() => setIsQuickImageOpen(false)}
+            targetType="custom"
+            initialImage={liveBook.coverImage || liveBook.coverUrl || ''}
+            onSaveImage={handleUpdateCover}
+            title={`Replace Cover Photo for [${liveBook.catalogNumber}]: ${liveBook.title}`}
+          />
+        )}
       </div>
     </div>
   );

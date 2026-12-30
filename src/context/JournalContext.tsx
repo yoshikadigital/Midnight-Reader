@@ -740,6 +740,7 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
   });
 
   const addCustomThrillerTrope = (trope: string) => {
+    if (!isAdminUnlocked) return;
     const clean = trope.trim();
     if (!clean) return;
     setCustomThrillerTropes((prev) => {
@@ -755,6 +756,7 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
   };
 
   const removeCustomThrillerTrope = (tropeToRemove: string) => {
+    if (!isAdminUnlocked) return;
     const clean = tropeToRemove.trim().toLowerCase();
     setCustomThrillerTropes((prev) => {
       const next = prev.filter((t) => t.trim().toLowerCase() !== clean);
@@ -768,6 +770,7 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
   };
 
   const addCustomResearchTrope = (trope: string) => {
+    if (!isAdminUnlocked) return;
     const clean = trope.trim();
     if (!clean) return;
     setCustomResearchTropes((prev) => {
@@ -783,6 +786,7 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
   };
 
   const removeCustomResearchTrope = (tropeToRemove: string) => {
+    if (!isAdminUnlocked) return;
     const clean = tropeToRemove.trim().toLowerCase();
     setCustomResearchTropes((prev) => {
       const next = prev.filter((t) => t.trim().toLowerCase() !== clean);
@@ -796,6 +800,7 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
   };
 
   const removeTropeFromReview = async (reviewId: string, tropeToRemove: string): Promise<void> => {
+    if (!isAdminUnlocked) return;
     const clean = tropeToRemove.trim().toLowerCase();
     let updatedReviews: BookReview[] = reviews;
     setReviews((prev) => {
@@ -831,6 +836,7 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
   };
 
   const removeTropeFromNonFiction = async (bookId: string, tropeToRemove: string): Promise<void> => {
+    if (!isAdminUnlocked) return;
     const clean = tropeToRemove.trim().toLowerCase();
     let updatedBooks: NonFictionBook[] = nonFictionBooks;
     setNonFictionBooks((prev) => {
@@ -895,6 +901,7 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
   const [firestoreSyncError, setFirestoreSyncError] = useState<string | null>(null);
 
   const addOffTheRecordGenre = async (genre: string): Promise<void> => {
+    if (!isAdminUnlocked) return;
     const clean = genre.trim();
     if (!clean) return;
     let nextGenres: string[] = offTheRecordGenres;
@@ -912,6 +919,7 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
   };
 
   const editOffTheRecordGenre = async (oldGenre: string, newGenre: string): Promise<void> => {
+    if (!isAdminUnlocked) return;
     const cleanOld = oldGenre.trim();
     const cleanNew = newGenre.trim();
     if (!cleanNew || cleanOld.toLowerCase() === cleanNew.toLowerCase()) return;
@@ -949,6 +957,7 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
   };
 
   const removeOffTheRecordGenre = async (genreToRemove: string): Promise<void> => {
+    if (!isAdminUnlocked) return;
     const clean = genreToRemove.trim().toLowerCase();
     if (!clean) return;
     let nextGenres: string[] = offTheRecordGenres;
@@ -982,6 +991,7 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
   };
 
   const resetOffTheRecordGenres = async (): Promise<void> => {
+    if (!isAdminUnlocked) return;
     setOffTheRecordGenres(ALL_OTHER_GENRES as string[]);
     try {
       localStorage.setItem(STORAGE_KEYS.OFF_THE_RECORD_GENRES, JSON.stringify(ALL_OTHER_GENRES));
@@ -992,6 +1002,7 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
   };
 
   const addArchiveGenre = async (genre: string): Promise<void> => {
+    if (!isAdminUnlocked) return;
     const clean = genre.trim();
     if (!clean) return;
     let nextGenres: string[] = archiveGenres;
@@ -1009,6 +1020,7 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
   };
 
   const editArchiveGenre = async (oldGenre: string, newGenre: string): Promise<void> => {
+    if (!isAdminUnlocked) return;
     const cleanOld = oldGenre.trim();
     const cleanNew = newGenre.trim();
     if (!cleanNew || cleanOld.toLowerCase() === cleanNew.toLowerCase()) return;
@@ -1046,6 +1058,7 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
   };
 
   const removeArchiveGenre = async (genreToRemove: string): Promise<void> => {
+    if (!isAdminUnlocked) return;
     const clean = genreToRemove.trim().toLowerCase();
     if (!clean) return;
     let nextGenres: string[] = archiveGenres;
@@ -1062,6 +1075,7 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
   };
 
   const resetArchiveGenres = async (): Promise<void> => {
+    if (!isAdminUnlocked) return;
     setArchiveGenres(INITIAL_ARCHIVE_GENRES as string[]);
     try {
       localStorage.setItem(STORAGE_KEYS.ARCHIVE_GENRES, JSON.stringify(INITIAL_ARCHIVE_GENRES));
@@ -1091,6 +1105,7 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
     archiveGenres: string[];
     bookAlbums: BookAlbum[];
   }>): Promise<void> => {
+    if (!isAdminUnlocked) return;
     setIsSyncingFirestore(true);
     setFirestoreSyncError(null);
 
@@ -1161,6 +1176,7 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
       throw firestoreError;
     }
   }, [
+    isAdminUnlocked,
     adminPasscode,
     reviews,
     nonFictionBooks,
@@ -1546,6 +1562,25 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
 
   const lockAdmin = () => {
     setIsAdminUnlocked(false);
+    setIsAlbumEditorOpen(false);
+    setEditingAlbum(null);
+    setEditingReview(null);
+    setEditingNonFictionBook(null);
+    setIsNewReviewModalOpen(false);
+    setIsNewNonFictionModalOpen(false);
+    setIsStatsEditorOpen(false);
+    setIsTimelineEditorOpen(false);
+    setIsIntelligenceEditorOpen(false);
+    setIsCurrentlyReadingModalOpen(false);
+    setIsEditHeroModalOpen(false);
+    setIsEditAboutModalOpen(false);
+    setIsEditOffTheRecordModalOpen(false);
+    setIsAddFileModalOpen(false);
+    setIsCompleteBookModalOpen(false);
+    setCompletingBookTarget(null);
+    setEditingAdditionalBookId(null);
+    setIsGitHubModalOpen(false);
+    setActiveView((prev) => (prev === 'manage-books' || prev === 'backup-sync' ? 'home' : prev));
     try {
       sessionStorage.removeItem(STORAGE_KEYS.ADMIN_UNLOCKED);
       localStorage.removeItem(STORAGE_KEYS.ADMIN_UNLOCKED);
@@ -1556,6 +1591,7 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
 
   // Change Admin Passcode - updates server & initialData.ts permanently
   const setAdminPasscode = async (newPasscode: string): Promise<boolean> => {
+    if (!isAdminUnlocked) return false;
     if (!newPasscode || !newPasscode.trim() || newPasscode.trim().length < 4) return false;
     const clean = newPasscode.trim();
 
@@ -1635,6 +1671,7 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
   };
 
   const disconnectGitHub = async () => {
+    if (!isAdminUnlocked) return;
     try {
       await fetch('/api/auth/github/disconnect', { method: 'POST' });
     } catch (e) {
@@ -1644,6 +1681,9 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
   };
 
   const syncToGitHub = async (customToken?: string): Promise<{ success: boolean; message: string; gistUrl?: string }> => {
+    if (!isAdminUnlocked) {
+      return { success: false, message: 'Unauthorized: Chief Investigator mode required.' };
+    }
     try {
       const res = await fetch('/api/github/sync', {
         method: 'POST',
@@ -1678,6 +1718,9 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
   };
 
   const addReview = async (reviewData: Omit<BookReview, 'id' | 'caseNumber'> & { id?: string; caseNumber?: string }): Promise<BookReview> => {
+    if (!isAdminUnlocked) {
+      throw new Error('Unauthorized: Chief Investigator mode required.');
+    }
     const nextCaseNum = reviewData.caseNumber?.trim() || String(reviews.length + 1).padStart(3, '0');
     const newRev: BookReview = {
       ...reviewData,
@@ -1737,6 +1780,7 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
   };
 
   const updateReview = async (id: string, updated: Partial<BookReview>): Promise<void> => {
+    if (!isAdminUnlocked) return;
     const mergeReview = (r: BookReview): BookReview => {
       const next = { ...r, ...updated };
       if ('seriesName' in updated && !updated.seriesName) {
@@ -1765,6 +1809,7 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
   };
 
   const deleteReview = async (id: string): Promise<void> => {
+    if (!isAdminUnlocked) return;
     const updatedReviews = reviews.filter((r) => r.id !== id);
     const updatedAlbums = bookAlbums.map((a) => ({
       ...a,
@@ -1779,6 +1824,7 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
   };
 
   const duplicateReview = async (id: string): Promise<BookReview | void> => {
+    if (!isAdminUnlocked) return;
     const target = reviews.find((r) => r.id === id);
     if (!target) return;
     const nextCaseNum = String(reviews.length + 1).padStart(3, '0');
@@ -1797,12 +1843,14 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
   };
 
   const updateCurrentlyReading = async (cr: Partial<CurrentlyReading>): Promise<void> => {
+    if (!isAdminUnlocked) return;
     const updated = { ...currentlyReading, ...cr };
     setCurrentlyReading(updated);
     await syncWithServer({ currentlyReading: updated });
   };
 
   const addBookToCurrentReads = async (book: Omit<CurrentlyReadingBook, 'id'>): Promise<void> => {
+    if (!isAdminUnlocked) return;
     const newBook: CurrentlyReadingBook = {
       ...book,
       id: `cr-book-${Date.now()}`,
@@ -1817,6 +1865,7 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
   };
 
   const removeBookFromCurrentReads = async (id: string): Promise<void> => {
+    if (!isAdminUnlocked) return;
     const currentAdditional = currentlyReading.additionalBooks || [];
     const updated = {
       ...currentlyReading,
@@ -1827,6 +1876,7 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
   };
 
   const updateAdditionalBook = async (id: string, updatedFields: Partial<CurrentlyReadingBook>): Promise<void> => {
+    if (!isAdminUnlocked) return;
     const currentAdditional = currentlyReading.additionalBooks || [];
     const updatedBooks = currentAdditional.map((b) => (b.id === id ? { ...b, ...updatedFields } : b));
     const updated = {
@@ -1838,6 +1888,7 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
   };
 
   const moveAdditionalToPrimary = async (id: string): Promise<void> => {
+    if (!isAdminUnlocked) return;
     const currentAdditional = currentlyReading.additionalBooks || [];
     const targetBook = currentAdditional.find((b) => b.id === id);
     if (!targetBook) return;
@@ -1885,6 +1936,7 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
   };
 
   const moveAdditionalToCompanion = async (id: string): Promise<void> => {
+    if (!isAdminUnlocked) return;
     const currentAdditional = currentlyReading.additionalBooks || [];
     const targetBook = currentAdditional.find((b) => b.id === id);
     if (!targetBook) return;
@@ -1930,6 +1982,7 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
   };
 
   const movePrimaryToAdditional = async (): Promise<void> => {
+    if (!isAdminUnlocked) return;
     if (!currentlyReading.title || currentlyReading.title.trim().length === 0) return;
     const oldPrimaryAsAdditional: CurrentlyReadingBook = {
       id: `cr-book-primary-moved-${Date.now()}`,
@@ -1960,6 +2013,7 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
   };
 
   const moveCompanionToAdditional = async (): Promise<void> => {
+    if (!isAdminUnlocked) return;
     if (!currentlyReading.nonThrillerTitle || currentlyReading.nonThrillerTitle.trim().length === 0) return;
     const oldCompanionAsAdditional: CurrentlyReadingBook = {
       id: `cr-book-comp-moved-${Date.now()}`,
@@ -1989,16 +2043,19 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
   };
 
   const openEditAdditionalBook = (id: string) => {
+    if (!isAdminUnlocked) return;
     setEditingAdditionalBookId(id);
     setIsCurrentlyReadingModalOpen(true);
   };
 
   const openCompleteAndArchive = (target: CompletingBookTarget) => {
+    if (!isAdminUnlocked) return;
     setCompletingBookTarget(target);
     setIsCompleteBookModalOpen(true);
   };
 
   const archiveCurrentBook = async (params: ArchiveCurrentBookParams): Promise<void> => {
+    if (!isAdminUnlocked) return;
     const today = params.dateFinished || new Date().toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' });
     const currentYear = new Date().getFullYear();
 
@@ -2176,18 +2233,21 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
   };
 
   const updateStats = async (st: Partial<ReadingStats>): Promise<void> => {
+    if (!isAdminUnlocked) return;
     const updated = { ...stats, ...st };
     setStats(updated);
     await syncWithServer({ stats: updated });
   };
 
   const updateTimelineStats = async (st: Partial<TimelineStats>): Promise<void> => {
+    if (!isAdminUnlocked) return;
     const updated = { ...timelineStats, ...st };
     setTimelineStats(updated);
     await syncWithServer({ timelineStats: updated });
   };
 
   const addTimelineMilestone = async (ms: Omit<TimelineMilestone, 'id'>): Promise<void> => {
+    if (!isAdminUnlocked) return;
     const newMs: TimelineMilestone = {
       ...ms,
       id: `ms-${Date.now()}`,
@@ -2198,18 +2258,21 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
   };
 
   const updateTimelineMilestone = async (id: string, updatedMs: Partial<TimelineMilestone>): Promise<void> => {
+    if (!isAdminUnlocked) return;
     const updated = timelineMilestones.map((m) => (m.id === id ? { ...m, ...updatedMs } : m));
     setTimelineMilestones(updated);
     await syncWithServer({ timelineMilestones: updated });
   };
 
   const deleteTimelineMilestone = async (id: string): Promise<void> => {
+    if (!isAdminUnlocked) return;
     const updated = timelineMilestones.filter((m) => m.id !== id);
     setTimelineMilestones(updated);
     await syncWithServer({ timelineMilestones: updated });
   };
 
   const updateIntelligenceStats = async (st: Partial<IntelligenceStats>): Promise<void> => {
+    if (!isAdminUnlocked) return;
     const updated = { ...intelligenceStats, ...st };
     setIntelligenceStats(updated);
     await syncWithServer({ intelligenceStats: updated });
@@ -2384,6 +2447,9 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
 
   // Non-Fiction / Other Books CRUD & Notes
   const addNonFictionBook = async (bookData: Omit<NonFictionBook, 'id' | 'catalogNumber'> & { id?: string; catalogNumber?: string }): Promise<NonFictionBook> => {
+    if (!isAdminUnlocked) {
+      throw new Error('Unauthorized: Chief Investigator mode required.');
+    }
     const nextCatNum = bookData.catalogNumber?.trim() || `NF-${String(nonFictionBooks.length + 1).padStart(3, '0')}`;
     const newBook: NonFictionBook = {
       ...bookData,
@@ -2408,6 +2474,7 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
   };
 
   const updateNonFictionBook = async (id: string, updated: Partial<NonFictionBook>): Promise<void> => {
+    if (!isAdminUnlocked) return;
     const mergeBook = (b: NonFictionBook): NonFictionBook => {
       const next = { ...b, ...updated };
       if ('seriesName' in updated && !updated.seriesName) {
@@ -2436,6 +2503,7 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
   };
 
   const deleteNonFictionBook = async (id: string): Promise<void> => {
+    if (!isAdminUnlocked) return;
     const updatedBooks = nonFictionBooks.filter((b) => b.id !== id);
     const updatedAlbums = bookAlbums.map((a) => ({
       ...a,
@@ -2450,6 +2518,7 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
   };
 
   const duplicateNonFictionBook = async (id: string): Promise<NonFictionBook | void> => {
+    if (!isAdminUnlocked) return;
     const target = nonFictionBooks.find((b) => b.id === id);
     if (!target) return;
     const nextCatNum = `NF-${String(nonFictionBooks.length + 1).padStart(3, '0')}`;
@@ -2479,10 +2548,13 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
       updatedList = updated;
       return updated;
     });
-    await syncWithServer({ nonFictionBooks: updatedList });
+    if (isAdminUnlocked) {
+      await syncWithServer({ nonFictionBooks: updatedList });
+    }
   };
 
   const addNonFictionScratchpadNote = async (bookId: string, note: string): Promise<void> => {
+    if (!isAdminUnlocked) return;
     if (!note || !note.trim()) return;
     let updatedList: NonFictionBook[] = [];
     setNonFictionBooks((prev) => {
@@ -2501,6 +2573,7 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
 
   // Hero Section Editor
   const updateHeroConfig = async (config: Partial<HeroConfig>): Promise<void> => {
+    if (!isAdminUnlocked) return;
     const updated = { ...heroConfig, ...config };
     setHeroConfig(updated);
     await syncWithServer({ heroConfig: updated });
@@ -2508,6 +2581,7 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
 
   // About Section Editor
   const updateAboutConfig = async (config: Partial<AboutConfig>): Promise<void> => {
+    if (!isAdminUnlocked) return;
     const updated = { ...aboutConfig, ...config };
     setAboutConfig(updated);
     await syncWithServer({ aboutConfig: updated });
@@ -2515,6 +2589,7 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
 
   // Off The Record Section Editor
   const updateOffTheRecordConfig = async (config: Partial<OffTheRecordConfig>): Promise<void> => {
+    if (!isAdminUnlocked) return;
     const updated = { ...offTheRecordConfig, ...config };
     setOffTheRecordConfig(updated);
     try {
@@ -2550,6 +2625,9 @@ export const JournalProvider: React.FC<{ children: ReactNode }> = ({ children })
   };
 
   const importDataFromJSON = async (jsonString: string): Promise<{ success: boolean; message: string }> => {
+    if (!isAdminUnlocked) {
+      return { success: false, message: 'Unauthorized: Unlock Chief Investigator mode to import data.' };
+    }
     try {
       const parsed = JSON.parse(jsonString);
       if (!parsed.reviews || !Array.isArray(parsed.reviews)) {
@@ -2635,6 +2713,7 @@ export const INITIAL_NON_FICTION_BOOKS: NonFictionBook[] = ${JSON.stringify(nonF
   };
 
   const resetToDefaults = async (): Promise<void> => {
+    if (!isAdminUnlocked) return;
     if (window.confirm('Reset the journal archive to original default case files? All custom edits will be reverted.')) {
       setReviews(INITIAL_REVIEWS);
       setNonFictionBooks(INITIAL_NON_FICTION_BOOKS);
@@ -2743,6 +2822,7 @@ export const INITIAL_NON_FICTION_BOOKS: NonFictionBook[] = ${JSON.stringify(nonF
   };
 
   const openAlbumEditor = (album: BookAlbum | null = null) => {
+    if (!isAdminUnlocked) return;
     setEditingAlbum(album);
     setIsAlbumEditorOpen(true);
   };
@@ -2753,7 +2833,7 @@ export const INITIAL_NON_FICTION_BOOKS: NonFictionBook[] = ${JSON.stringify(nonF
     const found = bookAlbums.find((a) => a.name.trim().toLowerCase() === target);
     if (found) {
       setViewingAlbumId(found.id);
-    } else {
+    } else if (isAdminUnlocked) {
       openAlbumEditor(null);
     }
   };
@@ -2764,6 +2844,9 @@ export const INITIAL_NON_FICTION_BOOKS: NonFictionBook[] = ${JSON.stringify(nonF
     description?: string;
     items: BookAlbumItem[];
   }): Promise<BookAlbum> => {
+    if (!isAdminUnlocked) {
+      throw new Error('Unauthorized: Chief Investigator mode required.');
+    }
     const cleanName = payload.name.trim();
     const now = new Date().toISOString();
     const dedupedItems: BookAlbumItem[] = [];
@@ -2822,6 +2905,7 @@ export const INITIAL_NON_FICTION_BOOKS: NonFictionBook[] = ${JSON.stringify(nonF
   };
 
   const deleteBookAlbum = async (albumId: string): Promise<void> => {
+    if (!isAdminUnlocked) return;
     const nextAlbums = bookAlbums.filter((a) => a.id !== albumId);
     const { nextReviews, nextNf } = syncBookSeriesMetadataFromAlbums(nextAlbums, reviews, nonFictionBooks);
     setBookAlbums(nextAlbums);
@@ -2848,6 +2932,7 @@ export const INITIAL_NON_FICTION_BOOKS: NonFictionBook[] = ${JSON.stringify(nonF
   };
 
   const addBookToAlbum = async (albumId: string, item: BookAlbumItem): Promise<void> => {
+    if (!isAdminUnlocked) return;
     const album = bookAlbums.find((a) => a.id === albumId);
     if (!album) return;
     if (album.items.some((it) => it.kind === item.kind && it.id === item.id)) return;
@@ -2860,6 +2945,7 @@ export const INITIAL_NON_FICTION_BOOKS: NonFictionBook[] = ${JSON.stringify(nonF
   };
 
   const removeBookFromAlbum = async (albumId: string, item: BookAlbumItem): Promise<void> => {
+    if (!isAdminUnlocked) return;
     const album = bookAlbums.find((a) => a.id === albumId);
     if (!album) return;
     await saveBookAlbum({
@@ -2871,6 +2957,7 @@ export const INITIAL_NON_FICTION_BOOKS: NonFictionBook[] = ${JSON.stringify(nonF
   };
 
   const reorderAlbumItems = async (albumId: string, items: BookAlbumItem[]): Promise<void> => {
+    if (!isAdminUnlocked) return;
     const album = bookAlbums.find((a) => a.id === albumId);
     if (!album) return;
     await saveBookAlbum({
@@ -2886,6 +2973,7 @@ export const INITIAL_NON_FICTION_BOOKS: NonFictionBook[] = ${JSON.stringify(nonF
     item: BookAlbumItem,
     preferredOrder?: number
   ): Promise<void> => {
+    if (!isAdminUnlocked) return;
     const nextAlbums = computeNextAlbumsForBook(bookAlbums, albumName, item, preferredOrder);
     setBookAlbums(nextAlbums);
     await syncWithServer({ bookAlbums: nextAlbums });

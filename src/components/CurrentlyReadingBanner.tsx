@@ -557,20 +557,22 @@ export const CurrentlyReadingBanner: React.FC = () => {
       )}
 
       {/* Quick Image Replacement Modal */}
-      <QuickImageModal
-        isOpen={quickImageTarget !== null}
-        onClose={() => setQuickImageTarget(null)}
-        targetType="currentlyReading"
-        initialImage={
-          quickImageTarget === 'primary' 
-            ? currentlyReading.coverImage 
-            : quickImageTarget === 'nonThriller'
-            ? (currentlyReading.nonThrillerCoverImage || '')
-            : (additionalBooks.find((b) => b.id === quickImageTarget)?.coverImage || '')
-        }
-        onSaveImage={handleUpdateCover}
-        title="Change Book Cover Photo"
-      />
+      {isAdminUnlocked && (
+        <QuickImageModal
+          isOpen={quickImageTarget !== null}
+          onClose={() => setQuickImageTarget(null)}
+          targetType="currentlyReading"
+          initialImage={
+            quickImageTarget === 'primary' 
+              ? currentlyReading.coverImage 
+              : quickImageTarget === 'nonThriller'
+              ? (currentlyReading.nonThrillerCoverImage || '')
+              : (additionalBooks.find((b) => b.id === quickImageTarget)?.coverImage || '')
+          }
+          onSaveImage={handleUpdateCover}
+          title="Change Book Cover Photo"
+        />
+      )}
     </section>
   );
 };

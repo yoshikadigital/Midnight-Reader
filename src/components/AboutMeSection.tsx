@@ -175,14 +175,16 @@ export const AboutMeSection: React.FC = () => {
       </div>
 
       {/* Quick Image Replacement Modal for Curator Photo */}
-      <QuickImageModal
-        isOpen={isQuickImageOpen}
-        onClose={() => setIsQuickImageOpen(false)}
-        targetType="custom"
-        initialImage={photo}
-        onSaveImage={handleSaveAboutImage}
-        title="Replace Curator Desk Photo"
-      />
+      {isAdminUnlocked && (
+        <QuickImageModal
+          isOpen={isQuickImageOpen}
+          onClose={() => setIsQuickImageOpen(false)}
+          targetType="custom"
+          initialImage={photo}
+          onSaveImage={handleSaveAboutImage}
+          title="Replace Curator Desk Photo"
+        />
+      )}
     </section>
   );
 };

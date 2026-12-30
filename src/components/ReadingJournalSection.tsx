@@ -87,7 +87,7 @@ export const ReadingJournalSection: React.FC = () => {
   const handleAddGenre = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     const clean = newGenreInput.trim();
-    if (!clean) return;
+    if (!isAdminUnlocked || !clean) return;
     if (categoryFilter === 'NON_FICTION') {
       addOffTheRecordGenre(clean);
     } else {
@@ -100,6 +100,7 @@ export const ReadingJournalSection: React.FC = () => {
 
   const handleRemoveGenre = (genreToRemove: string, e: React.MouseEvent) => {
     e.stopPropagation();
+    if (!isAdminUnlocked) return;
     if (window.confirm(`Remove genre "${genreToRemove}" from ${categoryFilter === 'NON_FICTION' ? 'Off the Record' : 'Archives'}?`)) {
       if (categoryFilter === 'NON_FICTION') {
         removeOffTheRecordGenre(genreToRemove);
@@ -113,12 +114,14 @@ export const ReadingJournalSection: React.FC = () => {
   };
 
   const handleUpdateCardCover = (newUrl: string) => {
+    if (!isAdminUnlocked) return;
     if (activeReplaceReview) {
       updateReview(activeReplaceReview.id, { coverImage: newUrl });
     }
   };
 
   const handleUpdateNonFictionCover = (newUrl: string) => {
+    if (!isAdminUnlocked) return;
     if (activeReplaceNonFiction) {
       updateNonFictionBook(activeReplaceNonFiction.id, {
         coverImage: newUrl,
@@ -391,24 +394,26 @@ export const ReadingJournalSection: React.FC = () => {
                   >
                     {genre}
                   </button>
-                  <button
-                    type="button"
-                    onClick={(e) => handleRemoveGenre(genre, e)}
-                    title={`Remove "${genre}" genre`}
-                    className={`px-1 py-0.5 text-[11px] border-l cursor-pointer ${
-                      isSelected
-                        ? 'border-neutral-700 text-neutral-400 hover:text-red-300'
-                        : 'border-gray-200 text-gray-400 hover:text-red-600 hover:bg-red-50'
-                    }`}
-                  >
-                    <X size={10} />
-                  </button>
+                  {isAdminUnlocked && (
+                    <button
+                      type="button"
+                      onClick={(e) => handleRemoveGenre(genre, e)}
+                      title={`Remove "${genre}" genre`}
+                      className={`px-1 py-0.5 text-[11px] border-l cursor-pointer ${
+                        isSelected
+                          ? 'border-neutral-700 text-neutral-400 hover:text-red-300'
+                          : 'border-gray-200 text-gray-400 hover:text-red-600 hover:bg-red-50'
+                      }`}
+                    >
+                      <X size={10} />
+                    </button>
+                  )}
                 </div>
               );
             })}
 
-            {/* Add Genre Trigger / Input */}
-            {!isAddingGenre ? (
+            {/* Add Genre Trigger / Input (Admin Only) */}
+            {isAdminUnlocked && (!isAddingGenre ? (
               <button
                 type="button"
                 onClick={() => setIsAddingGenre(true)}
@@ -445,20 +450,22 @@ export const ReadingJournalSection: React.FC = () => {
                   ✕
                 </button>
               </form>
-            )}
+            ))}
           </div>
 
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-            {/* Create Book Album Action */}
-            <button
-              type="button"
-              onClick={() => openAlbumEditor(null)}
-              className="flex items-center gap-1 px-2.5 py-1.5 text-[10px] font-sans font-bold uppercase tracking-wider bg-[#8b0000] hover:bg-black text-white border border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:shadow-none transition-all cursor-pointer"
-              title="Create a book album and group books together in reading order"
-            >
-              <Layers size={12} />
-              <span>+ Create Album</span>
-            </button>
+            {/* Create Book Album Action (Admin Only) */}
+            {isAdminUnlocked && (
+              <button
+                type="button"
+                onClick={() => openAlbumEditor(null)}
+                className="flex items-center gap-1 px-2.5 py-1.5 text-[10px] font-sans font-bold uppercase tracking-wider bg-[#8b0000] hover:bg-black text-white border border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:shadow-none transition-all cursor-pointer"
+                title="Create a book album and group books together in reading order"
+              >
+                <Layers size={12} />
+                <span>+ Create Album</span>
+              </button>
+            )}
 
             {/* View Mode Toggle */}
             <div className="flex items-center border border-black p-0.5 bg-white shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
@@ -1166,7 +1173,7 @@ export const ReadingJournalSection: React.FC = () => {
       )}
 
       {/* Quick Image Replacement Modal for Case Files */}
-      {activeReplaceReview && (
+      {isAdminUnlocked && activeReplaceReview && (
         <QuickImageModal
           isOpen={Boolean(activeReplaceReview)}
           onClose={() => setActiveReplaceReview(null)}
@@ -1179,7 +1186,7 @@ export const ReadingJournalSection: React.FC = () => {
       )}
 
       {/* Quick Image Replacement Modal for Off the Record books */}
-      {activeReplaceNonFiction && (
+      {isAdminUnlocked && activeReplaceNonFiction && (
         <QuickImageModal
           isOpen={Boolean(activeReplaceNonFiction)}
           onClose={() => setActiveReplaceNonFiction(null)}

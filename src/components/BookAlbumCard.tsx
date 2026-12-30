@@ -27,7 +27,7 @@ export const BookAlbumCard: React.FC<BookAlbumCardProps> = ({
   variant = 'grid',
   filterKind = 'all',
 }) => {
-  const { reviews, nonFictionBooks, setViewingAlbumId, openAlbumEditor } = useJournal();
+  const { reviews, nonFictionBooks, setViewingAlbumId, openAlbumEditor, isAdminUnlocked } = useJournal();
 
   const resolvedBooks: ResolvedAlbumBook[] = album.items
     .map((item) => {
@@ -100,18 +100,20 @@ export const BookAlbumCard: React.FC<BookAlbumCardProps> = ({
             </span>
           </div>
 
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              openAlbumEditor(album);
-            }}
-            className="flex items-center gap-1 text-[#1a1a1a] hover:bg-black hover:text-white text-[11px] font-sans font-bold uppercase tracking-wider px-2.5 py-1 border border-black transition-colors cursor-pointer"
-            title="Edit album, add/remove books, or reorder"
-          >
-            <Edit3 size={11} />
-            <span>Edit Album</span>
-          </button>
+          {isAdminUnlocked && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                openAlbumEditor(album);
+              }}
+              className="flex items-center gap-1 text-[#1a1a1a] hover:bg-black hover:text-white text-[11px] font-sans font-bold uppercase tracking-wider px-2.5 py-1 border border-black transition-colors cursor-pointer"
+              title="Edit album, add/remove books, or reorder"
+            >
+              <Edit3 size={11} />
+              <span>Edit Album</span>
+            </button>
+          )}
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
@@ -232,17 +234,19 @@ export const BookAlbumCard: React.FC<BookAlbumCardProps> = ({
             </span>
           </div>
 
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              openAlbumEditor(album);
-            }}
-            title="Edit Album / Add or Reorder Books"
-            className="p-1 text-[#4a4a4a] hover:text-white hover:bg-black border border-black/30 hover:border-black transition-colors cursor-pointer"
-          >
-            <Edit3 size={12} />
-          </button>
+          {isAdminUnlocked && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                openAlbumEditor(album);
+              }}
+              title="Edit Album / Add or Reorder Books"
+              className="p-1 text-[#4a4a4a] hover:text-white hover:bg-black border border-black/30 hover:border-black transition-colors cursor-pointer"
+            >
+              <Edit3 size={12} />
+            </button>
+          )}
         </div>
 
         {/* Stacked Cover Fan Preview */}

@@ -96,7 +96,7 @@ const MainContent: React.FC = () => {
 };
 
 function AppContent() {
-  const { setIsAdminModalOpen, selectedNonFictionBook, setSelectedNonFictionBook } = useJournal();
+  const { isAdminUnlocked, setIsAdminModalOpen, selectedNonFictionBook, setSelectedNonFictionBook } = useJournal();
 
   // Listen for secret keyboard combo (Ctrl+Alt+E or Cmd+Alt+E) or ?editor=true URL param
   React.useEffect(() => {
@@ -127,22 +127,26 @@ function AppContent() {
         </main>
       </div>
 
-      {/* Global Modals */}
-      <NewReviewModal />
-      <EditReviewModal />
-      <NonFictionEditorModal />
-      <EditHeroModal />
-      <StatsEditorModal />
-      <TimelineEditorModal />
-      <IntelligenceEditorModal />
-      <CurrentlyReadingModal />
-      <AboutEditorModal />
-      <OffTheRecordEditorModal />
-      <AddFileModal />
-      <CompleteAndArchiveModal />
+      {/* Global Modals (Editor modals only mounted when unlocked) */}
+      {isAdminUnlocked && (
+        <>
+          <NewReviewModal />
+          <EditReviewModal />
+          <NonFictionEditorModal />
+          <EditHeroModal />
+          <StatsEditorModal />
+          <TimelineEditorModal />
+          <IntelligenceEditorModal />
+          <CurrentlyReadingModal />
+          <AboutEditorModal />
+          <OffTheRecordEditorModal />
+          <AddFileModal />
+          <CompleteAndArchiveModal />
+          <GitHubAuthModal />
+          <AlbumEditorModal />
+        </>
+      )}
       <AdminAuthModal />
-      <GitHubAuthModal />
-      <AlbumEditorModal />
       <AlbumDetailModal />
 
       {selectedNonFictionBook && (

@@ -44,6 +44,7 @@ export const AlbumDetailModal: React.FC = () => {
     addBookToAlbum,
     removeBookFromAlbum,
     reorderAlbumItems,
+    isAdminUnlocked,
   } = useJournal();
 
   const [isAddDrawerOpen, setIsAddDrawerOpen] = useState(false);
@@ -145,6 +146,7 @@ export const AlbumDetailModal: React.FC = () => {
     : '—';
 
   const handleMove = async (index: number, direction: -1 | 1) => {
+    if (!isAdminUnlocked) return;
     const targetIdx = index + direction;
     if (targetIdx < 0 || targetIdx >= resolvedEntries.length) return;
     const nextItems = resolvedEntries.map((e) => e.item);
@@ -159,6 +161,7 @@ export const AlbumDetailModal: React.FC = () => {
   };
 
   const handleRemove = async (item: BookAlbumItem) => {
+    if (!isAdminUnlocked) return;
     setBusyError(null);
     try {
       await removeBookFromAlbum(album.id, item);
@@ -168,6 +171,7 @@ export const AlbumDetailModal: React.FC = () => {
   };
 
   const handleQuickAdd = async (item: BookAlbumItem) => {
+    if (!isAdminUnlocked) return;
     setBusyError(null);
     try {
       await addBookToAlbum(album.id, item);
@@ -177,6 +181,7 @@ export const AlbumDetailModal: React.FC = () => {
   };
 
   const handleDeleteAlbum = async () => {
+    if (!isAdminUnlocked) return;
     if (
       window.confirm(
         `Delete album "${album.name}"? The books inside will remain safely in your library as individual books.`
@@ -234,30 +239,34 @@ export const AlbumDetailModal: React.FC = () => {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setIsAddDrawerOpen((prev) => !prev)}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-[#8b0000] hover:bg-black text-white text-[11px] font-sans font-bold uppercase tracking-wider border border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:shadow-none transition-all cursor-pointer"
-            >
-              <Plus size={13} />
-              <span>{isAddDrawerOpen ? 'Done Adding' : '+ Add Books'}</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => openAlbumEditor(album)}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-black hover:text-white text-[#1a1a1a] text-[11px] font-sans font-bold uppercase tracking-wider border border-black transition-colors cursor-pointer"
-            >
-              <Edit3 size={12} />
-              <span>Rename / Bulk Edit</span>
-            </button>
-            <button
-              type="button"
-              onClick={handleDeleteAlbum}
-              title="Delete this album"
-              className="p-1.5 bg-white hover:bg-red-50 text-gray-600 hover:text-[#8b0000] border border-black transition-colors cursor-pointer"
-            >
-              <Trash2 size={15} />
-            </button>
+            {isAdminUnlocked && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setIsAddDrawerOpen((prev) => !prev)}
+                  className="flex items-center gap-1.5 px-3 py-1.5 bg-[#8b0000] hover:bg-black text-white text-[11px] font-sans font-bold uppercase tracking-wider border border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:shadow-none transition-all cursor-pointer"
+                >
+                  <Plus size={13} />
+                  <span>{isAddDrawerOpen ? 'Done Adding' : '+ Add Books'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openAlbumEditor(album)}
+                  className="flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-black hover:text-white text-[#1a1a1a] text-[11px] font-sans font-bold uppercase tracking-wider border border-black transition-colors cursor-pointer"
+                >
+                  <Edit3 size={12} />
+                  <span>Rename / Bulk Edit</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleDeleteAlbum}
+                  title="Delete this album"
+                  className="p-1.5 bg-white hover:bg-red-50 text-gray-600 hover:text-[#8b0000] border border-black transition-colors cursor-pointer"
+                >
+                  <Trash2 size={15} />
+                </button>
+              </>
+            )}
             <button
               type="button"
               onClick={() => setViewingAlbumId(null)}
@@ -285,7 +294,7 @@ export const AlbumDetailModal: React.FC = () => {
         )}
 
         {/* Quick Inline Add Existing Books Drawer */}
-        {isAddDrawerOpen && (
+        {isAdminUnlocked && isAddDrawerOpen && (
           <div className="mb-6 bg-white border-2 border-black p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
               <span className="font-sans text-xs font-black uppercase tracking-wider text-[#8b0000]">
@@ -357,21 +366,25 @@ export const AlbumDetailModal: React.FC = () => {
               This Album Has No Books Yet
             </h3>
             <p className="font-serif italic text-sm text-[#4a4a4a] mb-4">
-              Select existing books from your library to group them here in reading order.
+              {isAdminUnlocked
+                ? 'Select existing books from your library to group them here in reading order.'
+                : 'No books have been added to this album yet.'}
             </p>
-            <button
-              type="button"
-              onClick={() => setIsAddDrawerOpen(true)}
-              className="inline-flex items-center gap-1.5 bg-[#8b0000] hover:bg-black text-white px-4 py-2 text-xs font-sans font-bold uppercase tracking-wider cursor-pointer"
-            >
-              <Plus size={14} />
-              <span>Add Existing Books</span>
-            </button>
+            {isAdminUnlocked && (
+              <button
+                type="button"
+                onClick={() => setIsAddDrawerOpen(true)}
+                className="inline-flex items-center gap-1.5 bg-[#8b0000] hover:bg-black text-white px-4 py-2 text-xs font-sans font-bold uppercase tracking-wider cursor-pointer"
+              >
+                <Plus size={14} />
+                <span>Add Existing Books</span>
+              </button>
+            )}
           </div>
         ) : (
           <div className="space-y-3">
             <div className="flex items-center justify-between text-[11px] font-sans font-bold uppercase tracking-wider text-[#4a4a4a]">
-              <span>Reading Order Sequence (Use arrows to rearrange)</span>
+              <span>{isAdminUnlocked ? 'Reading Order Sequence (Use arrows to rearrange)' : 'Reading Order Sequence'}</span>
               <span>Click any book to open dossier</span>
             </div>
 
@@ -386,26 +399,28 @@ export const AlbumDetailModal: React.FC = () => {
                     <span className="bg-black text-white font-mono font-black text-xs px-2 py-1 min-w-[36px] text-center">
                       #{idx + 1}
                     </span>
-                    <div className="flex items-center gap-0.5 mt-1">
-                      <button
-                        type="button"
-                        disabled={idx === 0}
-                        onClick={() => handleMove(idx, -1)}
-                        title="Move earlier in reading order"
-                        className="p-1 border border-black/40 hover:border-black hover:bg-[#f5f2ed] disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
-                      >
-                        <ArrowUp size={11} />
-                      </button>
-                      <button
-                        type="button"
-                        disabled={idx === resolvedEntries.length - 1}
-                        onClick={() => handleMove(idx, 1)}
-                        title="Move later in reading order"
-                        className="p-1 border border-black/40 hover:border-black hover:bg-[#f5f2ed] disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
-                      >
-                        <ArrowDown size={11} />
-                      </button>
-                    </div>
+                    {isAdminUnlocked && (
+                      <div className="flex items-center gap-0.5 mt-1">
+                        <button
+                          type="button"
+                          disabled={idx === 0}
+                          onClick={() => handleMove(idx, -1)}
+                          title="Move earlier in reading order"
+                          className="p-1 border border-black/40 hover:border-black hover:bg-[#f5f2ed] disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
+                        >
+                          <ArrowUp size={11} />
+                        </button>
+                        <button
+                          type="button"
+                          disabled={idx === resolvedEntries.length - 1}
+                          onClick={() => handleMove(idx, 1)}
+                          title="Move later in reading order"
+                          className="p-1 border border-black/40 hover:border-black hover:bg-[#f5f2ed] disabled:opacity-30 cursor-pointer disabled:cursor-not-allowed"
+                        >
+                          <ArrowDown size={11} />
+                        </button>
+                      </div>
+                    )}
                   </div>
 
                   {/* Cover */}
@@ -469,15 +484,17 @@ export const AlbumDetailModal: React.FC = () => {
                     <span>Open Book</span>
                     <ArrowRight size={11} />
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => handleRemove(entry.item)}
-                    className="flex items-center gap-1 text-[10px] font-sans font-bold uppercase text-gray-500 hover:text-[#8b0000] px-2 py-1 hover:bg-red-50 transition-colors cursor-pointer"
-                    title="Remove this book from the album"
-                  >
-                    <Trash2 size={11} />
-                    <span>Remove</span>
-                  </button>
+                  {isAdminUnlocked && (
+                    <button
+                      type="button"
+                      onClick={() => handleRemove(entry.item)}
+                      className="flex items-center gap-1 text-[10px] font-sans font-bold uppercase text-gray-500 hover:text-[#8b0000] px-2 py-1 hover:bg-red-50 transition-colors cursor-pointer"
+                      title="Remove this book from the album"
+                    >
+                      <Trash2 size={11} />
+                      <span>Remove</span>
+                    </button>
+                  )}
                 </div>
               </div>
             ))}

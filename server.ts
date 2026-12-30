@@ -487,9 +487,8 @@ async function startServer() {
       bookAlbums
     } = req.body;
 
-    // Verify passcode or GitHub authenticated clearance
-    const isGithubAuth = !!db.githubAuth;
-    if ((!passcode || passcode.trim() !== db.adminPasscode.trim()) && !isGithubAuth) {
+    // Verify admin passcode on every state mutation
+    if (!passcode || typeof passcode !== 'string' || passcode.trim() !== db.adminPasscode.trim()) {
       return res.status(401).json({ success: false, message: 'Unauthorized: Invalid passcode' });
     }
 

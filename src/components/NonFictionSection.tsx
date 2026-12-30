@@ -53,6 +53,7 @@ export const NonFictionSection: React.FC = () => {
 
   const handleAddGenre = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
+    if (!isAdminUnlocked) return;
     const clean = newGenreInput.trim();
     if (!clean) return;
     addOffTheRecordGenre(clean);
@@ -63,13 +64,14 @@ export const NonFictionSection: React.FC = () => {
 
   const handleStartEditGenre = (genre: string, e: React.MouseEvent) => {
     e.stopPropagation();
+    if (!isAdminUnlocked) return;
     setEditingGenreName(genre);
     setEditGenreInput(genre);
   };
 
   const handleSaveEditGenre = (e?: React.FormEvent) => {
     if (e) e.preventDefault();
-    if (!editingGenreName) return;
+    if (!isAdminUnlocked || !editingGenreName) return;
     const clean = editGenreInput.trim();
     if (!clean) return;
     editOffTheRecordGenre(editingGenreName, clean);
@@ -82,6 +84,7 @@ export const NonFictionSection: React.FC = () => {
 
   const handleRemoveGenre = (genreToRemove: string, e: React.MouseEvent) => {
     e.stopPropagation();
+    if (!isAdminUnlocked) return;
     if (window.confirm(`Remove genre "${genreToRemove}" from Off the Record?`)) {
       removeOffTheRecordGenre(genreToRemove);
       if (selectedGenreFilter.toLowerCase() === genreToRemove.toLowerCase()) {
@@ -91,6 +94,7 @@ export const NonFictionSection: React.FC = () => {
   };
 
   const handleUpdateCardCover = (newUrl: string) => {
+    if (!isAdminUnlocked) return;
     if (activeReplaceBook) {
       updateNonFictionBook(activeReplaceBook.id, { 
         coverImage: newUrl,
@@ -287,14 +291,16 @@ export const NonFictionSection: React.FC = () => {
 
           {/* Sort dropdown & Create Album */}
           <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => openAlbumEditor(null)}
-              className="flex items-center gap-1 px-3 py-2 text-xs font-sans font-bold uppercase tracking-wider bg-[#8b0000] hover:bg-black text-white border border-black transition-all cursor-pointer"
-            >
-              <Plus size={13} />
-              <span>Create Album</span>
-            </button>
+            {isAdminUnlocked && (
+              <button
+                type="button"
+                onClick={() => openAlbumEditor(null)}
+                className="flex items-center gap-1 px-3 py-2 text-xs font-sans font-bold uppercase tracking-wider bg-[#8b0000] hover:bg-black text-white border border-black transition-all cursor-pointer"
+              >
+                <Plus size={13} />
+                <span>Create Album</span>
+              </button>
+            )}
             <span className="text-xs font-bold uppercase tracking-wider text-gray-600 ml-1">Sort By:</span>
             <select
               value={sortBy}
@@ -334,7 +340,7 @@ export const NonFictionSection: React.FC = () => {
             {/* Dynamic Genre Chips with Edit and Remove Buttons */}
             {offTheRecordGenres.map((genre) => {
               const isSelected = selectedGenreFilter.toLowerCase() === genre.toLowerCase();
-              const isEditingThis = editingGenreName === genre;
+              const isEditingThis = isAdminUnlocked && editingGenreName === genre;
 
               if (isEditingThis) {
                 return (
@@ -388,36 +394,40 @@ export const NonFictionSection: React.FC = () => {
                   >
                     {genre}
                   </button>
-                  <button
-                    type="button"
-                    onClick={(e) => handleStartEditGenre(genre, e)}
-                    title={`Rename "${genre}" genre`}
-                    className={`px-1.5 py-1 text-xs cursor-pointer border-l transition-colors ${
-                      isSelected
-                        ? 'border-neutral-700 text-neutral-400 hover:text-amber-300 hover:bg-neutral-900'
-                        : 'border-gray-200 text-gray-400 hover:text-amber-700 hover:bg-amber-50'
-                    }`}
-                  >
-                    <Edit3 size={11} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={(e) => handleRemoveGenre(genre, e)}
-                    title={`Remove "${genre}" genre from Off the Record`}
-                    className={`px-1.5 py-1 text-xs cursor-pointer border-l transition-colors ${
-                      isSelected
-                        ? 'border-neutral-700 text-neutral-400 hover:text-red-300 hover:bg-neutral-900'
-                        : 'border-gray-200 text-gray-400 hover:text-[#8b0000] hover:bg-red-50'
-                    }`}
-                  >
-                    <X size={11} />
-                  </button>
+                  {isAdminUnlocked && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={(e) => handleStartEditGenre(genre, e)}
+                        title={`Rename "${genre}" genre`}
+                        className={`px-1.5 py-1 text-xs cursor-pointer border-l transition-colors ${
+                          isSelected
+                            ? 'border-neutral-700 text-neutral-400 hover:text-amber-300 hover:bg-neutral-900'
+                            : 'border-gray-200 text-gray-400 hover:text-amber-700 hover:bg-amber-50'
+                        }`}
+                      >
+                        <Edit3 size={11} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={(e) => handleRemoveGenre(genre, e)}
+                        title={`Remove "${genre}" genre from Off the Record`}
+                        className={`px-1.5 py-1 text-xs cursor-pointer border-l transition-colors ${
+                          isSelected
+                            ? 'border-neutral-700 text-neutral-400 hover:text-red-300 hover:bg-neutral-900'
+                            : 'border-gray-200 text-gray-400 hover:text-[#8b0000] hover:bg-red-50'
+                        }`}
+                      >
+                        <X size={11} />
+                      </button>
+                    </>
+                  )}
                 </div>
               );
             })}
 
-            {/* Add Genre Trigger or Inline Form */}
-            {!isAddingGenre ? (
+            {/* Add Genre Trigger or Inline Form (Admin Only) */}
+            {isAdminUnlocked && (!isAddingGenre ? (
               <button
                 type="button"
                 id="btn-add-off-the-record-genre"
@@ -456,23 +466,25 @@ export const NonFictionSection: React.FC = () => {
                   ✕
                 </button>
               </form>
-            )}
+            ))}
 
-            {/* Reset Genres to Defaults */}
-            <button
-              type="button"
-              onClick={() => {
-                if (window.confirm('Reset Off the Record genres back to original defaults?')) {
-                  resetOffTheRecordGenres();
-                  setSelectedGenreFilter('All');
-                }
-              }}
-              className="inline-flex items-center gap-1 text-[10px] font-sans text-gray-400 hover:text-black uppercase tracking-wider ml-1 py-1 px-1.5 hover:underline cursor-pointer"
-              title="Reset genres to default list"
-            >
-              <RotateCcw size={10} />
-              <span>Reset</span>
-            </button>
+            {/* Reset Genres to Defaults (Admin Only) */}
+            {isAdminUnlocked && (
+              <button
+                type="button"
+                onClick={() => {
+                  if (window.confirm('Reset Off the Record genres back to original defaults?')) {
+                    resetOffTheRecordGenres();
+                    setSelectedGenreFilter('All');
+                  }
+                }}
+                className="inline-flex items-center gap-1 text-[10px] font-sans text-gray-400 hover:text-black uppercase tracking-wider ml-1 py-1 px-1.5 hover:underline cursor-pointer"
+                title="Reset genres to default list"
+              >
+                <RotateCcw size={10} />
+                <span>Reset</span>
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -527,14 +539,16 @@ export const NonFictionSection: React.FC = () => {
       )}
 
       {/* Cover Image Replacement Modal */}
-      <QuickImageModal
-        isOpen={!!activeReplaceBook}
-        onClose={() => setActiveReplaceBook(null)}
-        targetType="custom"
-        initialImage={activeReplaceBook?.coverImage || activeReplaceBook?.coverUrl || ''}
-        onSaveImage={handleUpdateCardCover}
-        title={activeReplaceBook ? `Replace Cover Photo: ${activeReplaceBook.title}` : 'Replace Cover Photo'}
-      />
+      {isAdminUnlocked && (
+        <QuickImageModal
+          isOpen={!!activeReplaceBook}
+          onClose={() => setActiveReplaceBook(null)}
+          targetType="custom"
+          initialImage={activeReplaceBook?.coverImage || activeReplaceBook?.coverUrl || ''}
+          onSaveImage={handleUpdateCardCover}
+          title={activeReplaceBook ? `Replace Cover Photo: ${activeReplaceBook.title}` : 'Replace Cover Photo'}
+        />
+      )}
     </section>
   );
 };

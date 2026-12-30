@@ -41,6 +41,7 @@ export const NonFictionCard: React.FC<NonFictionCardProps> = ({ book, onOpenDeta
 
   const handleEdit = (e: React.MouseEvent) => {
     e.stopPropagation();
+    if (!isAdminUnlocked) return;
     setEditingNonFictionBook(book);
     setIsNewNonFictionModalOpen(true);
   };
@@ -52,7 +53,7 @@ export const NonFictionCard: React.FC<NonFictionCardProps> = ({ book, onOpenDeta
 
   const handleSaveQuickNote = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!quickNote.trim()) return;
+    if (!isAdminUnlocked || !quickNote.trim()) return;
     addNonFictionScratchpadNote(book.id, quickNote.trim());
     setQuickNote('');
     setJustAddedNote(true);
@@ -270,8 +271,8 @@ export const NonFictionCard: React.FC<NonFictionCardProps> = ({ book, onOpenDeta
           </div>
         ) : null}
 
-        {/* Quick Scratchpad Note Section */}
-        {isQuickNoteOpen ? (
+        {/* Quick Scratchpad Note Section (Admin Only) */}
+        {isAdminUnlocked && isQuickNoteOpen ? (
           <form onSubmit={handleSaveQuickNote} className="mb-3 p-2 bg-[#f5f1e8] border border-black">
             <div className="flex items-center justify-between mb-1">
               <span className="text-[9px] font-bold uppercase text-black">Add Quick Memo:</span>
@@ -305,13 +306,19 @@ export const NonFictionCard: React.FC<NonFictionCardProps> = ({ book, onOpenDeta
 
       {/* Footer Actions */}
       <div className="pt-3 border-t border-black flex items-center justify-between gap-2">
-        <button
-          onClick={() => setIsQuickNoteOpen(!isQuickNoteOpen)}
-          className="flex items-center gap-1 text-[10px] font-sans font-bold uppercase text-gray-600 hover:text-black transition-colors cursor-pointer"
-        >
-          <Plus size={11} className="text-[#8b0000]" />
-          <span>Memo ({book.notesScratchpad?.length || 0})</span>
-        </button>
+        {isAdminUnlocked ? (
+          <button
+            onClick={() => setIsQuickNoteOpen(!isQuickNoteOpen)}
+            className="flex items-center gap-1 text-[10px] font-sans font-bold uppercase text-gray-600 hover:text-black transition-colors cursor-pointer"
+          >
+            <Plus size={11} className="text-[#8b0000]" />
+            <span>Memo ({book.notesScratchpad?.length || 0})</span>
+          </button>
+        ) : (
+          <span className="text-[10px] font-sans font-bold uppercase text-gray-500">
+            Notes ({book.notesScratchpad?.length || 0})
+          </span>
+        )}
 
         <button
           onClick={() => onOpenDetail(book)}
@@ -323,14 +330,16 @@ export const NonFictionCard: React.FC<NonFictionCardProps> = ({ book, onOpenDeta
       </div>
 
       {/* Local Quick Cover Replacement Modal (when onReplaceCover is not passed) */}
-      <QuickImageModal
-        isOpen={isLocalReplaceOpen}
-        onClose={() => setIsLocalReplaceOpen(false)}
-        targetType="custom"
-        initialImage={book.coverImage || book.coverUrl || ''}
-        onSaveImage={(newUrl) => updateNonFictionBook(book.id, { coverImage: newUrl, coverUrl: newUrl })}
-        title={`Replace Cover Photo: ${book.title}`}
-      />
+      {isAdminUnlocked && (
+        <QuickImageModal
+          isOpen={isLocalReplaceOpen}
+          onClose={() => setIsLocalReplaceOpen(false)}
+          targetType="custom"
+          initialImage={book.coverImage || book.coverUrl || ''}
+          onSaveImage={(newUrl) => updateNonFictionBook(book.id, { coverImage: newUrl, coverUrl: newUrl })}
+          title={`Replace Cover Photo: ${book.title}`}
+        />
+      )}
     </article>
   );
 };
