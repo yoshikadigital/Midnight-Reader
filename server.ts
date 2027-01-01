@@ -1164,6 +1164,19 @@ async function startServer() {
     }
   });
 
+  // Google Search Console site verification file (serve before Vite/SPA fallback)
+  app.get('/googleeb50e55196530efe.html', (_req, res) => {
+    const publicFile = path.join(process.cwd(), 'public', 'googleeb50e55196530efe.html');
+    const distFile = path.join(process.cwd(), 'dist', 'googleeb50e55196530efe.html');
+    if (fs.existsSync(publicFile)) {
+      return res.sendFile(publicFile);
+    }
+    if (fs.existsSync(distFile)) {
+      return res.sendFile(distFile);
+    }
+    return res.type('text/html').send('google-site-verification: googleeb50e55196530efe.html');
+  });
+
   // ==========================================
   // VITE / STATIC SERVING
   // ==========================================
